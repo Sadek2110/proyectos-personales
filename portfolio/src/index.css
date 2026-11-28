@@ -1,0 +1,251 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-obsidian: #10110f;
+    --surface-olive: #181c15;
+    --surface-elevated: #191e15;
+    --ink-primary: #f0f0e8;
+    --ink-muted: #a7aaa0;
+    --ink-sage: #b5c1a7;
+    --accent-lime: #c6f277;
+    --ink-forest: #182510;
+    --ink-forest-soft: #263d17;
+  }
+
+  html {
+    background-color: var(--bg-obsidian);
+    color: var(--ink-primary);
+    font-family: 'Manrope', system-ui, sans-serif;
+    scroll-behavior: auto;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-obsidian);
+    color: var(--ink-primary);
+    overflow-x: clip;
+    min-height: 100vh;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-lime);
+    outline-offset: 3px;
+  }
+
+  /* Custom slim scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #10110f;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(198, 242, 119, 0.25);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(198, 242, 119, 0.55);
+  }
+}
+
+@layer utilities {
+  .font-editorial {
+    font-family: 'Manrope', system-ui, sans-serif;
+    letter-spacing: -0.055em;
+  }
+
+  .micro-label {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-size: 0.72rem;
+    line-height: 1.2;
+  }
+
+  .glass-panel {
+    background: rgba(16, 17, 15, 0.88);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(198, 242, 119, 0.16);
+  }
+
+  .glass-surface {
+    background: rgba(25, 30, 21, 0.62);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(240, 240, 232, 0.08);
+  }
+}
+
+/* Custom cursor active state on desktop pointer devices */
+@media (hover: hover) and (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor [role='button'] {
+    cursor: none;
+  }
+}
+
+/* Subtle architectural hairline grid background overlay */
+.arch-grid-overlay {
+  background-image: linear-gradient(
+      to right,
+      rgba(240, 240, 232, 0.022) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgba(240, 240, 232, 0.022) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+
+/* Calm editorial reading focus vignette behind content sections */
+.content-reading-vignette {
+  background: radial-gradient(
+    ellipse 88% 72% at 50% 48%,
+    rgba(11, 13, 10, 0.56) 0%,
+    rgba(11, 13, 10, 0.24) 68%,
+    transparent 100%
+  );
+}
+
+/* Zero-rerender radial spotlight hover effect on cards */
+.spotlight-card {
+  --mx: 50%;
+  --my: 50%;
+  --spotlight-color: #c6f277;
+}
+
+.spotlight-surface {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    360px circle at var(--mx) var(--my),
+    color-mix(in srgb, var(--spotlight-color) 11%, transparent),
+    transparent 70%
+  );
+}
+
+.spotlight-border {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  padding: 1px;
+  background: radial-gradient(
+    260px circle at var(--mx) var(--my),
+    color-mix(in srgb, var(--spotlight-color) 75%, transparent),
+    transparent 68%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.spotlight-card:hover .spotlight-surface,
+.spotlight-card:hover .spotlight-border {
+  opacity: 1;
+}
+
+/* SVG schematic draw animation */
+@keyframes drawPath {
+  from {
+    stroke-dashoffset: 420;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.schematic-path {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  animation: drawPath 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.schematic-path-delay-1 {
+  animation-delay: 0.18s;
+}
+
+.schematic-path-delay-2 {
+  animation-delay: 0.36s;
+}
+
+/* 4-bar Acid Lime Audio Equalizer (Navbar SFX ON) */
+@keyframes eqBounce {
+  0%,
+  100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  transform-origin: bottom center;
+  animation: eqBounce 0.9s ease-in-out infinite;
+}
+
+/* Live Container Deployment Telemetry Bars */
+@keyframes telemetryPulse {
+  0%,
+  100% {
+    transform: scaleY(0.22);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.telemetry-bar {
+  transform-origin: bottom center;
+  animation: telemetryPulse 1.35s ease-in-out infinite;
+}
+
+/* Specular diagonal glint sweep on Project Media Card hover */
+.media-glint {
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(198, 242, 119, 0.16) 46%,
+    rgba(240, 240, 232, 0.22) 50%,
+    transparent 64%
+  );
+  transform: translateX(-135%);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .media-glint {
+  transform: translateX(135%);
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion='full']) .schematic-path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  html:not([data-motion='full']) .eq-bar,
+  html:not([data-motion='full']) .telemetry-bar {
+    animation: none;
+    transform: scaleY(0.65);
+  }
+  html:not([data-motion='full']) .media-glint {
+    display: none;
+  }
+}
