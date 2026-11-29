@@ -22,22 +22,22 @@ import { ApproachRoute3D, type ProjectedPoint } from './ApproachRoute3D';
 gsap.registerPlugin(ScrollTrigger);
 
 const ROUTE_STOPS = [
-  { code: '01', label: 'Origen', subtitle: 'Git + GitHub', icon: GitBranch },
+  { code: '01', label: 'Código', subtitle: 'Git + GitHub', icon: GitBranch },
   { code: '02', label: 'Empaquetado', subtitle: 'Docker', icon: Box },
-  { code: '03', label: 'Despliegue', subtitle: 'VPS + Topología', icon: Server },
+  { code: '03', label: 'Despliegue', subtitle: 'VPS + EasyPanel', icon: Server },
   { code: '04', label: 'Stack', subtitle: 'Herramientas', icon: Layers },
 ] as const;
 
 const STAGE_BULLETS: Record<number, string[]> = {
   0: [
-    'Repositorios organizados por responsabilidad y ramas claras.',
-    'Historial limpio y documentación verificable de cada alcance.',
-    'Base preparada para evolucionar sin deuda oculta.',
+    'Ramas separadas para nuevas funciones o arreglos sin tocar la versión estable.',
+    'Commits pequeños con mensajes concretos para localizar y revertir fallos rápido.',
+    'README y variables de ejemplo para poner el proyecto en marcha sin adivinar pasos.',
   ],
   1: [
-    'Dockerfile multi-stage y Docker Compose reproducibles.',
-    'Entornos idénticos entre desarrollo local y servidor.',
-    'Dependencias, runtimes y navegadores (Playwright) aislados.',
+    'Dockerfile multi-stage y Docker Compose para levantar todos los servicios con un comando.',
+    'Mismas versiones de Node, dependencias y base de datos en desarrollo y en el VPS.',
+    'Navegadores de automatización (Playwright y Chromium) aislados sin ensuciar el sistema.',
   ],
 };
 
@@ -290,7 +290,7 @@ export function ApproachSection() {
                 <span className="micro-label text-[#c6f277]">{stage.code}</span>
               </div>
               <span className="rounded-full border border-[#f0f0e8]/15 bg-[#0c110e] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#a7aaa0]">
-                Checkpoint 0{index + 1}
+                Paso 0{index + 1}
               </span>
             </div>
 
@@ -304,7 +304,7 @@ export function ApproachSection() {
             </div>
 
             <div className="border-t border-[#f0f0e8]/10 pt-4 space-y-2.5">
-              <span className="micro-label block text-[#a7aaa0]">CLAVES DE ESTA FASE</span>
+              <span className="micro-label block text-[#a7aaa0]">EN LA PRÁCTICA</span>
               <ul className="space-y-2">
                 {bullets.map((item) => (
                   <li
@@ -393,9 +393,9 @@ export function ApproachSection() {
       <SpotlightCard className="w-full max-w-[500px] rounded-3xl border border-[#c6f277]/30 bg-[#131b16]/95 p-5 lg:p-6 shadow-[0_28px_80px_rgba(0,0,0,0.62)] md:backdrop-blur-md">
         <div className="space-y-4">
           <div className="border-b border-[#f0f0e8]/10 pb-3">
-            <span className="micro-label block text-[#c6f277]">04 / CAJA DE HERRAMIENTAS</span>
+            <span className="micro-label block text-[#c6f277]">04 / HERRAMIENTAS</span>
             <h3 className="mt-0.5 font-editorial text-xl lg:text-2xl font-extrabold leading-[1.08] text-[#f0f0e8]">
-              Stack técnico diario.
+              Lo que uso en el día a día.
             </h3>
           </div>
 
@@ -510,7 +510,7 @@ export function ApproachSection() {
                 className="micro-label block text-[#c6f277]"
               />
               <h2 className="mt-1 font-editorial text-[clamp(1.65rem,2.8vw,2.4rem)] font-extrabold leading-[1.06] text-[#f0f0e8]">
-                Del código al servicio en producción.
+                Cómo llevo un proyecto al servidor.
               </h2>
             </div>
           </div>
@@ -556,7 +556,7 @@ export function ApproachSection() {
               className="micro-label block text-[#c6f277]"
             />
             <h2 className="mt-2 font-editorial text-[clamp(2rem,6vw,3.4rem)] font-extrabold leading-[1.06] text-[#f0f0e8]">
-              Del código al servicio en producción.
+              Cómo llevo un proyecto al servidor.
             </h2>
           </div>
 

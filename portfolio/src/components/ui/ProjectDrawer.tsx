@@ -58,7 +58,7 @@ export function ProjectDrawer({ project, onClose, onNavigate }: ProjectDrawerPro
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={`Caso de estudio: ${project.name}`}
+      aria-label={`Ficha del proyecto ${project.name}`}
       className="fixed inset-0 z-[90] flex flex-col bg-[#0b0e0a] text-[#f0f0e8] lg:flex-row"
     >
       {/* LEFT HALF (50%): Interactive 3D Project Stage (or Full Architectural SVG Schematic) */}
@@ -130,7 +130,7 @@ export function ProjectDrawer({ project, onClose, onNavigate }: ProjectDrawerPro
               setIsOrbiting(false);
               resetCursor();
             }}
-            onMouseEnter={() => setCursor('pill', 'ROTAR 3D')}
+            onMouseEnter={() => setCursor('pill', 'GIRAR 3D')}
             className="h-full w-full cursor-grab active:cursor-grabbing"
           >
             <ProjectStage3D project={project} />
@@ -142,7 +142,7 @@ export function ProjectDrawer({ project, onClose, onNavigate }: ProjectDrawerPro
               viewBox="0 0 420 162"
               className="max-h-full w-full max-w-2xl"
               role="img"
-              aria-label={`Diagrama técnico de ${project.name}`}
+              aria-label={`Esquema de arquitectura de ${project.name}`}
             >
               <defs>
                 <pattern
@@ -248,9 +248,9 @@ export function ProjectDrawer({ project, onClose, onNavigate }: ProjectDrawerPro
             <span>
               {stageMode === '3d'
                 ? isOrbiting
-                  ? 'Rotando modelo 3D'
-                  : 'Arrastra para rotar 360°'
-                : 'Esquema interactivo SVG'}
+                  ? 'Girando vista 3D'
+                  : 'Arrastra para girar 360°'
+                : 'Diagrama de componentes'}
             </span>
           </span>
           <span className="font-mono text-xs font-semibold text-[#c6f277]">
@@ -267,7 +267,7 @@ export function ProjectDrawer({ project, onClose, onNavigate }: ProjectDrawerPro
         {/* Sticky Top Bar */}
         <div className="sticky top-0 z-20 flex items-center justify-between border-b border-[#f0f0e8]/10 bg-[#121611]/95 px-6 py-4 backdrop-blur-md md:px-8">
           <div className="flex items-center gap-3">
-            <span className="font-mono text-xs text-[#c6f277]">{project.index} / ARCHIVO</span>
+            <span className="font-mono text-xs text-[#c6f277]">{project.index} / PROYECTO</span>
             <span className="rounded-full border border-[#c6f277]/30 bg-[#c6f277]/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#c6f277]">
               {project.status}
             </span>
@@ -317,7 +317,7 @@ export function ProjectDrawer({ project, onClose, onNavigate }: ProjectDrawerPro
                 setCursor('pointer');
               }}
               onMouseLeave={resetCursor}
-              aria-label="Cerrar panel"
+              aria-label="Cerrar ficha del proyecto"
               className="ml-1 rounded-full border border-[#f0f0e8]/15 p-2 text-[#f0f0e8] hover:border-[#c6f277] hover:bg-[#c6f277] hover:text-[#182510] transition-colors"
             >
               <X className="h-4 w-4" />
@@ -339,21 +339,21 @@ export function ProjectDrawer({ project, onClose, onNavigate }: ProjectDrawerPro
             </div>
 
             <div className="space-y-2.5 border-t border-[#f0f0e8]/15 pt-6">
-              <h4 className="micro-label text-[#c6f277]">IMPLEMENTACIÓN Y DETALLES</h4>
+              <h4 className="micro-label text-[#c6f277]">CÓMO ESTÁ CONSTRUIDO</h4>
               <p className="text-base md:text-[17px] leading-relaxed text-[#d4dec8]">
                 {project.details}
               </p>
             </div>
 
             <div className="rounded-2xl border border-[#f0f0e8]/15 bg-[#161b14]/90 p-5">
-              <p className="micro-label mb-2 text-[#b5c1a7]">NOTA DE ALCANCE</p>
+              <p className="micro-label mb-2 text-[#b5c1a7]">ALCANCE Y CONTEXTO</p>
               <p className="text-sm md:text-[15px] leading-relaxed text-[#f0f0e8]/90">
                 {project.scopeNote}
               </p>
             </div>
 
             <div className="space-y-3">
-              <h4 className="micro-label text-[#c6f277]">STACK UTILIZADO</h4>
+              <h4 className="micro-label text-[#c6f277]">TECNOLOGÍAS</h4>
               <div className="flex flex-wrap gap-2">
                 {project.stack.map((tech) => (
                   <span
@@ -376,12 +376,12 @@ export function ProjectDrawer({ project, onClose, onNavigate }: ProjectDrawerPro
               onClick={() => playClickPulse()}
               onMouseEnter={() => {
                 playHoverTick();
-                setCursor('pill', 'ABRIR');
+                setCursor('pill', 'GITHUB');
               }}
               onMouseLeave={resetCursor}
               className="inline-flex items-center justify-center gap-2 rounded-full bg-[#c6f277] px-6 py-3.5 text-sm md:text-base font-bold text-[#182510] hover:bg-[#d8ff91] transition-colors"
             >
-              <span>Ver repositorio en GitHub</span>
+              <span>Ver código en GitHub</span>
               <ArrowUpRight className="h-4 w-4" />
             </a>
 

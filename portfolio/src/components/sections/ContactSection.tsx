@@ -124,7 +124,7 @@ export function ContactSection({ onOpenContact }: ContactSectionProps) {
           {/* Top chapter line */}
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#182510]/20 pb-4">
             <ScrambleLabel
-              text="05 / HABLEMOS"
+              text="05 / CONTACTO"
               className="micro-label text-[#263d17] font-semibold"
             />
             <span className="micro-label text-[#263d17]">{PORTFOLIO_IDENTITY.locationEdu}</span>
@@ -136,12 +136,12 @@ export function ContactSection({ onOpenContact }: ContactSectionProps) {
               <RevealText
                 as="h2"
                 mode="words"
-                lines={['Hablemos de tu', 'próximo proyecto.']}
+                lines={['¿Tienes un puesto', 'o un proyecto?']}
                 className="font-editorial text-[clamp(2.4rem,5.2vw,4.6rem)] font-extrabold leading-[1.04] text-[#182510]"
               />
               <p className="max-w-xl text-base md:text-lg leading-relaxed text-[#263d17]">
-                Desarrollo web, automatización con Playwright y n8n, o cualquier idea técnica
-                que quieras llevar a producción.
+                Para desarrollar una web, automatizar un proceso o incorporarme a tu equipo:
+                escríbeme con los detalles y lo vemos.
               </p>
             </div>
 
@@ -160,16 +160,16 @@ export function ContactSection({ onOpenContact }: ContactSectionProps) {
                   <MagneticButton
                     onClick={onOpenContact}
                     strength={0.35}
-                    cursorLabel="ABRIR"
-                    ariaLabel="Abrir formulario de contacto"
+                    cursorLabel="ESCRIBIR"
+                    ariaLabel="Abrir formulario para escribir a Sadek"
                     className="group relative flex h-52 w-52 xl:h-64 xl:w-64 flex-col items-center justify-center gap-2.5 rounded-full bg-[#182510] text-[#c6f277] shadow-[0_32px_85px_rgba(24,37,16,0.36)] ring-2 ring-[#182510] hover:bg-[#1f3114] hover:scale-[1.02] transition-all duration-300"
                   >
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-[#c6f277]/35 bg-[#c6f277]/10 px-3 py-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#c6f277]">
                       <span className="h-1.5 w-1.5 rounded-full bg-[#c6f277]" />
-                      MENSAJE DIRECTO
+                      ABRIR FORMULARIO
                     </span>
                     <span className="font-editorial text-3xl xl:text-4xl font-extrabold tracking-tight text-[#f0f0e8]">
-                      Hablemos
+                      Escribir
                     </span>
                     <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#c6f277] text-[#182510] transition-transform duration-300 group-hover:scale-110">
                       <ArrowUpRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -198,7 +198,7 @@ export function ContactSection({ onOpenContact }: ContactSectionProps) {
                     onClick={() => playClickPulse()}
                     onMouseEnter={() => {
                       playHoverTick();
-                      setCursor('pill', 'ABRIR');
+                      setCursor('pill', 'CORREO');
                     }}
                     onMouseLeave={resetCursor}
                     className="truncate font-display text-base lg:text-lg font-bold text-[#182510] underline-offset-4 hover:underline"
@@ -226,10 +226,11 @@ export function ContactSection({ onOpenContact }: ContactSectionProps) {
               {/* Phone card */}
               <a
                 href={PORTFOLIO_IDENTITY.phoneHref}
+                aria-label={`Llamar al ${PORTFOLIO_IDENTITY.phone}`}
                 onClick={() => playClickPulse()}
                 onMouseEnter={() => {
                   playHoverTick();
-                  setCursor('pill', 'ABRIR');
+                  setCursor('pill', 'LLAMAR');
                 }}
                 onMouseLeave={resetCursor}
                 className="group flex flex-col justify-between rounded-2xl border border-[#182510]/15 bg-[#182510]/[0.05] p-4 lg:p-5 transition-colors hover:bg-[#182510]/[0.09]"
@@ -251,10 +252,11 @@ export function ContactSection({ onOpenContact }: ContactSectionProps) {
                 href={PORTFOLIO_IDENTITY.github}
                 target="_blank"
                 rel="noreferrer"
+                aria-label="Abrir perfil de GitHub en una pestaña nueva"
                 onClick={() => playClickPulse()}
                 onMouseEnter={() => {
                   playHoverTick();
-                  setCursor('pill', 'VER');
+                  setCursor('pill', 'GITHUB');
                 }}
                 onMouseLeave={resetCursor}
                 className="group flex flex-col justify-between rounded-2xl border border-[#182510]/15 bg-[#182510]/[0.05] p-4 lg:p-5 transition-colors hover:bg-[#182510]/[0.09]"
@@ -277,6 +279,7 @@ export function ContactSection({ onOpenContact }: ContactSectionProps) {
               <div className="flex items-center gap-3">
                 <button
                   type="button"
+                  aria-label="Volver al inicio"
                   onClick={() => {
                     playClickPulse();
                     scrollToSection('inicio');

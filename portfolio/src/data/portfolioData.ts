@@ -39,54 +39,54 @@ export const PORTFOLIO_IDENTITY = {
   fullName: 'Sadek Ben Jouda Akil',
   heroDisplay: 'SADEK BEN JOUDA.',
   monogram: 's/b.',
-  eyebrow: 'DESARROLLO WEB · AUTOMATIZACIÓN · IA',
+  eyebrow: 'DESARROLLO WEB · AUTOMATIZACIÓN · DOCKER',
   toplineLeft: 'SADEK BEN JOUDA AKIL / PORTFOLIO',
-  toplineRight: 'UNA IDEA. MUCHAS POSIBILIDADES.',
+  toplineRight: '6 PROYECTOS CON CÓDIGO EN GITHUB',
   heroLead:
-    'Desarrollo aplicaciones web y automatizaciones que resuelven problemas reales.',
+    'Desarrollo aplicaciones web, APIs y automatizaciones con Playwright y n8n, desplegadas con Docker en VPS.',
   locationShort: 'CEUTA, ES',
   locationEdu: 'CEUTA, ESPAÑA · DAW 2026',
   email: 'sadekjoud@gmail.com',
   phone: '+34 616 863 398',
   phoneHref: 'tel:+34616863398',
   github: 'https://github.com/Sadek2110',
-  footerMotto: 'HECHO CON CURIOSIDAD, DESDE CEUTA.',
+  footerMotto: 'ESCRITO Y DESPLEGADO DESDE CEUTA.',
 };
 
 export const ABOUT_DATA = {
-  eyebrow: '02 / LA PERSONA DETRÁS DEL CÓDIGO',
-  headline: 'Curiosidad. Código. Propósito.',
+  eyebrow: '02 / SOBRE MÍ',
+  headline: 'Programo apps web y automatizo tareas.',
   bioParagraph1:
-    'Soy Sadek, desarrollador web de Ceuta y titulado en Desarrollo de Aplicaciones Web (DAW 2026). Me gusta entender cómo funcionan las cosas y convertir problemas reales en herramientas que simplifican el día a día.',
+    'Soy Sadek, desarrollador web de Ceuta y titulado en Desarrollo de Aplicaciones Web (DAW 2026). Construyo aplicaciones completas, desde paneles de gestión y plataformas con roles hasta apps de entrenamiento.',
   bioParagraph2:
-    'Combino desarrollo web, automatización e inteligencia artificial para conectar ideas, servicios y personas. Ahora sigo profundizando en IA, infraestructura y ciberseguridad.',
+    'También integro automatización e inteligencia artificial para resolver tareas repetitivas, como reservas programadas o extracción de datos con Playwright, n8n y Docker. Ahora sigo profundizando en IA, infraestructura y ciberseguridad.',
   workflow: [
     {
       step: '01',
       title: 'Entender',
       description:
-        'Analizar el problema real, identificar cuellos de botella y separar lo esencial del ruido técnico.',
-      signal: 'DIAGNÓSTICO · REQUISITOS',
+        'Antes de escribir código, aclaro qué problema hay que resolver, quién lo va a usar y qué necesita estar listo primero.',
+      signal: 'REQUISITOS · ALCANCE',
     },
     {
       step: '02',
       title: 'Diseñar',
       description:
-        'Definir arquitectura, modelo de datos, contratos de API y una interfaz clara pensada para quien la usa.',
-      signal: 'ARQUITECTURA · UX',
+        'Trazo el modelo de datos, los endpoints, los permisos por rol y las pantallas principales del proyecto.',
+      signal: 'DATOS · API · INTERFAZ',
     },
     {
       step: '03',
       title: 'Construir',
       description:
-        'Implementar frontend, backend y persistencia con código mantenible, tipado y listo para crecer.',
-      signal: 'FULL-STACK · CALIDAD',
+        'Programo la interfaz, la API y la base de datos cuidando el tipado, las validaciones y el control de errores.',
+      signal: 'FRONTEND · BACKEND · DATOS',
     },
     {
       step: '04',
       title: 'Automatizar',
       description:
-        'Conectar flujos repetitivos, contenerizar con Docker y desplegar en infraestructura controlada.',
+        'Conecto flujos con Playwright y n8n para eliminar trabajo manual, empaqueto en Docker y despliego el servicio en VPS.',
       signal: 'PLAYWRIGHT · N8N · DOCKER',
     },
   ],
@@ -98,26 +98,27 @@ export const PROJECTS: ProjectItem[] = [
     index: '01',
     name: 'GymFlow AI',
     category: 'Desarrollo web',
-    eyebrow: 'APLICACIÓN WEB · FITNESS',
+    eyebrow: 'APLICACIÓN WEB · ENTRENAMIENTO',
     status: 'En desarrollo',
     summary:
-      'Del primer entrenamiento al siguiente objetivo. Rutinas, sesiones y progreso en un mismo lugar.',
+      'App web móvil para crear rutinas, anotar cada sesión de entrenamiento y revisar tu progreso.',
     details:
-      'Frontend mobile-first con Astro + islas React, API independiente en NestJS, modelado Prisma + PostgreSQL, registro de sesiones y panel de progreso; integración opcional con ReservaGym.',
+      'La interfaz está pensada para usarla desde el móvil con Astro e islas React y consume una API independiente en NestJS. Los datos de rutinas, sesiones y evolución se guardan en PostgreSQL mediante Prisma, con una integración opcional con ReservaGym.',
     scopeNote:
-      'Arquitectura desacoplada preparada para despliegue en contenedores con Docker y EasyPanel.',
+      'Frontend y backend van desacoplados y empaquetados en Docker, listos para desplegarse como servicios separados en EasyPanel.',
     stack: ['Astro', 'React', 'NestJS', 'Prisma', 'PostgreSQL', 'Docker', 'EasyPanel'],
     github: 'https://github.com/Sadek2110/GymFlow',
     image: '/media/gymflow.jpg',
-    imageAlt: 'Vista conceptual de GymFlow AI — aplicación web mobile-first de entrenamiento y progreso',
+    imageAlt:
+      'Ilustración de GymFlow AI: teléfono móvil con gráficas de progreso y pulso en tonos oscuros y verde lima',
     accentHex: '#c6f277',
     morphPreset: 1,
     schematic: {
       nodes: [
-        { id: 'n1', label: 'Astro + React', sublabel: 'UI Mobile-First', x: 56, y: 78 },
+        { id: 'n1', label: 'Astro + React', sublabel: 'Interfaz móvil', x: 56, y: 78 },
         { id: 'n2', label: 'NestJS API', sublabel: 'REST · Auth', x: 210, y: 42 },
-        { id: 'n3', label: 'Prisma + PG', sublabel: 'Datos y Progreso', x: 364, y: 78 },
-        { id: 'n4', label: 'ReservaGym', sublabel: 'Hook opcional', x: 210, y: 122 },
+        { id: 'n3', label: 'Prisma + PG', sublabel: 'Sesiones y datos', x: 364, y: 78 },
+        { id: 'n4', label: 'ReservaGym', sublabel: 'Conexión opcional', x: 210, y: 122 },
       ],
       edges: [
         { from: 'n1', to: 'n2' },
@@ -134,23 +135,24 @@ export const PROJECTS: ProjectItem[] = [
     eyebrow: 'PROYECTO FINAL · DAW',
     status: 'Proyecto académico',
     summary:
-      'Menos organización, más fútbol. Una plataforma para conectar equipos y competiciones locales.',
+      'Aplicación web para gestionar equipos, campos, partidos y ligas de fútbol local desde un mismo panel.',
     details:
-      'Arquitectura PHP MVC propia, vistas semánticas, SQLite con sentencias preparadas PDO, permisos por roles (usuarios, equipos, partidos, campos, ligas), autenticación y protección CSRF.',
+      'Construida en PHP con una arquitectura MVC propia y vistas semánticas, sobre SQLite con consultas preparadas mediante PDO. Incluye inicio de sesión, protección CSRF y permisos por rol para administrar usuarios, equipos, partidos, campos y ligas.',
     scopeNote:
-      'Proyecto Final de Ciclo (DAW) enfocado en seguridad base, claridad estructural y cero dependencias pesadas.',
+      'Proyecto final del ciclo DAW, desarrollado sin dependencias pesadas para poner el foco en la seguridad base y en una estructura clara.',
     stack: ['PHP', 'SQLite', 'JavaScript', 'MVC', 'PDO'],
     github: 'https://github.com/Sadek2110/TFG',
     image: '/media/fastplay.jpg',
-    imageAlt: 'Vista conceptual de FastPlay — plataforma para equipos y competiciones locales de fútbol',
+    imageAlt:
+      'Ilustración de FastPlay: vista aérea de un campo de fútbol nocturno con nodos y líneas tácticas en verde lima',
     accentHex: '#a8e6cf',
     morphPreset: 2,
     schematic: {
       nodes: [
-        { id: 'n1', label: 'Router + CSRF', sublabel: 'Sesión y Roles', x: 56, y: 78 },
-        { id: 'n2', label: 'Controladores', sublabel: 'PHP MVC Propio', x: 210, y: 42 },
-        { id: 'n3', label: 'SQLite + PDO', sublabel: 'Prepared Queries', x: 364, y: 78 },
-        { id: 'n4', label: 'Vistas UI', sublabel: 'Ligas y Partidos', x: 210, y: 122 },
+        { id: 'n1', label: 'Router + CSRF', sublabel: 'Sesión y roles', x: 56, y: 78 },
+        { id: 'n2', label: 'Controladores', sublabel: 'PHP MVC propio', x: 210, y: 42 },
+        { id: 'n3', label: 'SQLite + PDO', sublabel: 'Consultas PDO', x: 364, y: 78 },
+        { id: 'n4', label: 'Vistas UI', sublabel: 'Ligas y partidos', x: 210, y: 122 },
       ],
       edges: [
         { from: 'n1', to: 'n2' },
@@ -165,25 +167,26 @@ export const PROJECTS: ProjectItem[] = [
     name: 'ReservaGym',
     category: 'Automatización',
     eyebrow: 'API · AUTOMATIZACIÓN',
-    status: 'Implementación documentada',
+    status: 'API documentada',
     summary:
-      'Una tarea repetitiva, un flujo automático. Reservas deportivas conectadas con Playwright y n8n.',
+      'Servicio que automatiza reservas deportivas con Playwright y n8n para no hacer el proceso a mano.',
     details:
-      'API Express con autenticación por token, reserva automatizada con Playwright + Chromium, modo dry-run para pruebas seguras, Dockerfile e integración con n8n y EasyPanel.',
+      'Expone una API en Express protegida por token que dispara la reserva en un navegador Chromium controlado con Playwright. Incluye un modo dry-run para hacer pruebas sin confirmar la plaza, Dockerfile e integración directa con n8n y EasyPanel.',
     scopeNote:
-      'Diseñado para ejecución programada fiable, trazabilidad de intentos y entorno reproducible en Docker.',
+      'Pensado para ejecutarse de forma programada en un contenedor Docker reproducible, guardando el rastro de cada intento.',
     stack: ['Node.js', 'Express', 'Playwright', 'Docker', 'n8n'],
     github: 'https://github.com/Sadek2110/ReservaGym',
     image: '/media/reservagym.jpg',
-    imageAlt: 'Vista conceptual de ReservaGym — flujo automatizado de reservas deportivas con Playwright y n8n',
+    imageAlt:
+      'Ilustración de ReservaGym: paneles y nodos conectados por líneas luminosas que representan un flujo horario automático',
     accentHex: '#d8ff66',
     morphPreset: 3,
     schematic: {
       nodes: [
         { id: 'n1', label: 'n8n Trigger', sublabel: 'Cron / Webhook', x: 56, y: 78 },
-        { id: 'n2', label: 'Express API', sublabel: 'Token + Dry-Run', x: 210, y: 42 },
+        { id: 'n2', label: 'Express API', sublabel: 'Token y dry-run', x: 210, y: 42 },
         { id: 'n3', label: 'Playwright', sublabel: 'Chromium Docker', x: 364, y: 78 },
-        { id: 'n4', label: 'Confirmación', sublabel: 'Estado & Logs', x: 210, y: 122 },
+        { id: 'n4', label: 'Confirmación', sublabel: 'Estado y logs', x: 210, y: 122 },
       ],
       edges: [
         { from: 'n1', to: 'n2' },
@@ -197,25 +200,26 @@ export const PROJECTS: ProjectItem[] = [
     index: '04',
     name: 'ScrapperAuto',
     category: 'Automatización',
-    eyebrow: 'EXTRACCIÓN WEB · HERRAMIENTAS',
+    eyebrow: 'EXTRACCIÓN WEB · HERRAMIENTA',
     status: 'Herramienta',
     summary:
-      'De una web a información útil. Extracción de contenido y recursos como punto de partida para un rediseño.',
+      'Extrae textos, datos de contacto e imágenes de una web para preparar la base de un rediseño.',
     details:
-      'Scraper web rápido para extraer textos, datos de contacto e imágenes estructuradas como base de rediseño.',
+      'Recibe una URL mediante una API en Fastify y devuelve textos, datos de contacto e imágenes ya estructurados, sin tener que recopilarlos a mano antes de rediseñar una página.',
     scopeNote:
-      'Combina velocidad de Fastify y Cheerio con renderizado dinámico en Playwright cuando la página lo exige.',
+      'Usa Cheerio para analizar HTML estático con rapidez y recurre a Playwright cuando la página necesita renderizado dinámico.',
     stack: ['Fastify', 'Playwright', 'Cheerio'],
     github: 'https://github.com/Sadek2110/ScrapperAuto',
     image: '/media/scrapperauto.jpg',
-    imageAlt: 'Vista conceptual de ScrapperAuto — herramienta de extracción estructurada de contenido y recursos web',
+    imageAlt:
+      'Ilustración de ScrapperAuto: capas translúcidas con bloques de contenido estructurado sobre fondo oscuro',
     accentHex: '#e4f99b',
     morphPreset: 4,
     schematic: {
       nodes: [
         { id: 'n1', label: 'Fastify API', sublabel: 'URL de entrada', x: 56, y: 78 },
-        { id: 'n2', label: 'Playwright', sublabel: 'Render DOM', x: 210, y: 42 },
-        { id: 'n3', label: 'Cheerio', sublabel: 'Parsing rápido', x: 210, y: 122 },
+        { id: 'n2', label: 'Playwright', sublabel: 'Renderizado DOM', x: 210, y: 42 },
+        { id: 'n3', label: 'Cheerio', sublabel: 'Extracción HTML', x: 210, y: 122 },
         { id: 'n4', label: 'JSON + Assets', sublabel: 'Base de rediseño', x: 364, y: 78 },
       ],
       edges: [
@@ -231,23 +235,24 @@ export const PROJECTS: ProjectItem[] = [
     name: 'QuizJardineria',
     category: 'Desarrollo web',
     eyebrow: 'EDUCACIÓN · CUESTIONARIOS',
-    status: 'Plataforma web',
+    status: 'Aplicación web',
     summary:
-      'Un espacio para crear cuestionarios, practicar y consultar resultados con perfiles de profesor y alumno.',
+      'Web educativa donde el profesorado crea cuestionarios y el alumnado practica y consulta sus resultados.',
     details:
-      'Plataforma educativa con gestión de cuestionarios, práctica interactiva y roles diferenciados de profesorado y alumnado.',
+      'Desarrollada con Next.js, React y TypeScript, separa el acceso en dos perfiles: el profesorado gestiona preguntas y cuestionarios, mientras el alumnado realiza pruebas interactivas y revisa sus notas.',
     scopeNote:
-      'Tipado estricto con TypeScript y persistencia relacional en PostgreSQL gestionada con Prisma.',
+      'Todo el modelo de datos está tipado con TypeScript y se guarda en PostgreSQL a través de Prisma.',
     stack: ['Next.js', 'React', 'TypeScript', 'Prisma', 'PostgreSQL'],
     github: 'https://github.com/Sadek2110/QuizJardineria',
     image: '/media/quizjardineria.jpg',
-    imageAlt: 'Vista conceptual de QuizJardineria — plataforma educativa de cuestionarios para profesorado y alumnado',
+    imageAlt:
+      'Ilustración de QuizJardineria: hojas con gotas de agua y una ficha botánica translúcida de Olea europaea',
     accentHex: '#9be7a8',
     morphPreset: 5,
     schematic: {
       nodes: [
         { id: 'n1', label: 'Next.js + TS', sublabel: 'Profesor / Alumno', x: 56, y: 78 },
-        { id: 'n2', label: 'Motor Quiz', sublabel: 'Práctica y Notas', x: 210, y: 42 },
+        { id: 'n2', label: 'Motor Quiz', sublabel: 'Práctica y notas', x: 210, y: 42 },
         { id: 'n3', label: 'Prisma ORM', sublabel: 'Esquema tipado', x: 210, y: 122 },
         { id: 'n4', label: 'PostgreSQL', sublabel: 'Resultados', x: 364, y: 78 },
       ],
@@ -266,21 +271,22 @@ export const PROJECTS: ProjectItem[] = [
     eyebrow: 'GESTIÓN · APLICACIÓN WEB',
     status: 'Panel interno',
     summary:
-      'Un panel de gestión para agencias de viajes y transporte marítimo, con área privada y comunicaciones por correo.',
+      'Panel privado para agencias de viajes y transporte marítimo con gestión de registros y envíos por correo.',
     details:
-      'Panel de gestión con área privada y flujos automáticos de correo (proyecto independiente sin relación comercial con la empresa ALSA).',
+      'Construido con Node.js, Express y PostgreSQL, ofrece acceso privado para la operativa de agencias y automatiza el envío de correos electrónicos mediante Nodemailer. Proyecto independiente sin relación comercial con la empresa ALSA.',
     scopeNote:
-      'Proyecto independiente sin relación comercial con la empresa ALSA. Enfocado en operativa privada y notificaciones SMTP.',
+      'Proyecto independiente sin relación comercial con la empresa ALSA. Centrado en el acceso privado de agencias y las notificaciones por SMTP.',
     stack: ['Node.js', 'Express', 'PostgreSQL', 'Nodemailer'],
     github: 'https://github.com/Sadek2110/ALSA',
     image: '/media/alsa.jpg',
-    imageAlt: 'Vista conceptual de ALSA · Gestión de agencias — panel interno para agencias de viajes y transporte marítimo',
+    imageAlt:
+      'Ilustración de ALSA · Gestión de agencias: rutas marítimas luminosas cruzando un estrecho nocturno entre dos costas',
     accentHex: '#b6e28e',
     morphPreset: 6,
     schematic: {
       nodes: [
-        { id: 'n1', label: 'Área Privada', sublabel: 'Acceso Agencias', x: 56, y: 78 },
-        { id: 'n2', label: 'Express Core', sublabel: 'Operativa Marítima', x: 210, y: 42 },
+        { id: 'n1', label: 'Área Privada', sublabel: 'Acceso agencias', x: 56, y: 78 },
+        { id: 'n2', label: 'Express Core', sublabel: 'Operativa marítima', x: 210, y: 42 },
         { id: 'n3', label: 'PostgreSQL', sublabel: 'Registros', x: 364, y: 52 },
         { id: 'n4', label: 'Nodemailer', sublabel: 'Envíos SMTP', x: 364, y: 112 },
       ],
@@ -295,24 +301,24 @@ export const PROJECTS: ProjectItem[] = [
 
 export const PIPELINE_STAGES = [
   {
-    code: '01 / ORIGEN',
+    code: '01 / CÓDIGO',
     title: 'Git + GitHub',
     description:
-      'Control de versiones limpio, ramas separadas y repositorio como única fuente de verdad.',
+      'Cada proyecto parte de un repositorio ordenado en GitHub, listo para revisar cambios y arrancar en cualquier equipo.',
     ringTag: 'ANILLO INTERIOR',
   },
   {
     code: '02 / EMPAQUETADO',
     title: 'Docker',
     description:
-      'Imágenes reproducibles, dependencias aisladas y el mismo comportamiento en local que en producción.',
+      'Empaqueto cada servicio en contenedores para que se comporte igual en mi equipo que en el servidor.',
     ringTag: 'ANILLO MEDIO',
   },
   {
     code: '03 / DESPLIEGUE',
     title: 'VPS + EasyPanel',
     description:
-      'Servicios publicados con dominio, HTTPS, variables de entorno seguras y logs accesibles.',
+      'Publico cada contenedor en un VPS con EasyPanel: dominio propio, HTTPS, secretos aparte y logs a mano para depurar.',
     ringTag: 'ANILLO EXTERIOR',
   },
 ];
@@ -321,39 +327,39 @@ export const TOPOLOGIES = {
   gymflow: {
     id: 'gymflow' as const,
     name: 'GymFlow AI',
-    badge: 'FULL-STACK DESACOPLADO',
-    caption: 'Flujo de arquitectura multi-servicio empaquetado para producción en VPS.',
+    badge: 'WEB + API SEPARADOS',
+    caption: 'Frontend, API y base de datos en contenedores separados sobre un VPS.',
     steps: [
-      { code: '01', title: 'Cliente Web', tech: 'Astro + Islas React', detail: 'Mobile-first, carga ligera' },
-      { code: '02', title: 'API de Negocio', tech: 'NestJS + JWT', detail: 'Rutinas, sesiones y métricas' },
-      { code: '03', title: 'Persistencia', tech: 'Prisma + PostgreSQL', detail: 'Esquema relacional migrado' },
-      { code: '04', title: 'Despliegue', tech: 'Docker + EasyPanel', detail: 'Contenedores y HTTPS en VPS' },
+      { code: '01', title: 'Frontend', tech: 'Astro + Islas React', detail: 'Pensado para móvil y carga rápida' },
+      { code: '02', title: 'API y usuarios', tech: 'NestJS + JWT', detail: 'Sesiones, rutinas y progreso' },
+      { code: '03', title: 'Base de datos', tech: 'Prisma + PostgreSQL', detail: 'Tablas y migraciones tipadas' },
+      { code: '04', title: 'Servidor', tech: 'Docker + EasyPanel', detail: 'Contenedores con dominio y HTTPS' },
     ],
     telemetryLogs: [
-      { service: 'astro-web', status: '200 OK', metric: '9ms · SSR/Islands' },
-      { service: 'nestjs-api', status: '200 OK', metric: '14ms · JWT verified' },
-      { service: 'postgres-16', status: 'healthy', metric: 'Prisma pool 4/20' },
-      { service: 'easypanel-tls', status: 'active', metric: 'HTTPS · auto-renew' },
-      { service: 'docker-stack', status: 'running', metric: 'uptime 99.9% · VPS' },
+      { service: 'astro-web', status: 'ready', metric: 'SSR + islas React' },
+      { service: 'nestjs-api', status: 'ready', metric: 'REST + auth JWT' },
+      { service: 'postgres', status: 'healthy', metric: 'Migraciones Prisma' },
+      { service: 'easypanel-tls', status: 'active', metric: 'HTTPS automático' },
+      { service: 'docker-stack', status: 'running', metric: 'Contenedores en VPS' },
     ],
   },
   reservagym: {
     id: 'reservagym' as const,
     name: 'ReservaGym',
-    badge: 'PIPELINE DE AUTOMATIZACIÓN',
-    caption: 'Orquestación desatendida de reservas con control por token y modo dry-run.',
+    badge: 'RESERVAS AUTOMATIZADAS',
+    caption: 'Reservas programadas con acceso por token y modo dry-run para pruebas.',
     steps: [
-      { code: '01', title: 'Orquestador', tech: 'n8n + Webhooks', detail: 'Disparador horario y reintentos' },
-      { code: '02', title: 'Puerta API', tech: 'Node.js + Express', detail: 'Validación por token y dry-run' },
-      { code: '03', title: 'Ejecución Browser', tech: 'Playwright + Chromium', detail: 'Navegación headless automatizada' },
-      { code: '04', title: 'Infraestructura', tech: 'Dockerfile + EasyPanel', detail: 'Aislamiento y trazabilidad en VPS' },
+      { code: '01', title: 'Disparador', tech: 'n8n + Webhooks', detail: 'Ejecución programada y reintentos' },
+      { code: '02', title: 'API de control', tech: 'Node.js + Express', detail: 'Acceso por token y pruebas en dry-run' },
+      { code: '03', title: 'Navegador automático', tech: 'Playwright + Chromium', detail: 'Completa la reserva en modo headless' },
+      { code: '04', title: 'Contenedor en VPS', tech: 'Dockerfile + EasyPanel', detail: 'Entorno aislado y registro de intentos' },
     ],
     telemetryLogs: [
-      { service: 'n8n-webhook', status: 'queued → 200 OK', metric: 'cron 07:00 CET' },
-      { service: 'express-auth', status: 'token valid', metric: '3ms · header check' },
-      { service: 'playwright-worker', status: 'dry-run passed', metric: 'Chromium headless' },
-      { service: 'docker-runner', status: 'healthy', metric: 'mem 148MB · isolated' },
-      { service: 'easypanel-logs', status: 'synced', metric: 'trace #rg-204 OK' },
+      { service: 'n8n-webhook', status: 'ready', metric: 'Disparador programado' },
+      { service: 'express-auth', status: 'ready', metric: 'Verificación por token' },
+      { service: 'playwright-worker', status: 'ready', metric: 'Chromium headless + dry-run' },
+      { service: 'docker-runner', status: 'healthy', metric: 'Contenedor aislado' },
+      { service: 'easypanel-logs', status: 'active', metric: 'Registro de intentos en VPS' },
     ],
   },
 };
@@ -378,7 +384,7 @@ export const TOOLBOX_GROUPS = [
   },
   {
     index: '02',
-    title: 'Automatización',
+    title: 'Automatización y APIs',
     items: [
       'Playwright',
       'n8n',
@@ -408,5 +414,5 @@ export const CHAPTERS = [
   { id: 'sobre-mi', code: '02', label: 'Sobre mí' },
   { id: 'proyectos', code: '03', label: 'Proyectos' },
   { id: 'enfoque', code: '04', label: 'Enfoque' },
-  { id: 'contacto', code: '05', label: 'Hablemos' },
+  { id: 'contacto', code: '05', label: 'Contacto' },
 ];

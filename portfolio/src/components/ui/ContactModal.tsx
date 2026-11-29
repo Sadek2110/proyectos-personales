@@ -76,7 +76,7 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
             <div>
               <p className="micro-label text-[#c6f277]">05 / CONTACTO DIRECTO</p>
               <h3 className="mt-1 font-editorial text-3xl font-extrabold text-[#f0f0e8]">
-                Hablemos.
+                Escríbeme.
               </h3>
             </div>
             <button
@@ -85,7 +85,7 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
                 playClickPulse();
                 onClose();
               }}
-              aria-label="Cerrar contacto"
+              aria-label="Cerrar panel de contacto"
               className="rounded-full border border-[#f0f0e8]/15 p-2 text-[#f0f0e8] hover:border-[#c6f277] hover:bg-[#c6f277] hover:text-[#182510] transition-colors"
             >
               <X className="h-4 w-4" />
@@ -93,8 +93,8 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
           </div>
 
           <p className="mt-5 text-sm leading-relaxed text-[#b5c1a7]">
-            ¿Tienes una aplicación web, una automatización o una idea que quieras llevar a
-            producción? Escríbeme directamente y lo vemos.
+            Copia mi dirección o rellena el formulario para abrir el borrador en tu aplicación
+            de correo. Abajo tienes también mi teléfono y GitHub.
           </p>
 
           {/* One-click copy email banner */}
@@ -108,6 +108,7 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
             <button
               type="button"
               onClick={handleCopyEmail}
+              aria-label="Copiar correo electrónico"
               className="ml-3 inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#c6f277]/15 px-3 py-1 font-mono text-[11px] font-medium text-[#c6f277] hover:bg-[#c6f277] hover:text-[#182510] transition-colors"
             >
               {copied ? (
@@ -139,7 +140,7 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Cómo te llamas"
+                placeholder="Nombre y, si quieres, empresa o equipo"
                 className="w-full rounded-xl border border-[#f0f0e8]/15 bg-[#10110f] px-4 py-3 text-sm text-[#f0f0e8] placeholder:text-[#a7aaa0]/60 focus:border-[#c6f277] focus:outline-none transition-colors"
               />
             </div>
@@ -167,7 +168,7 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
                 htmlFor="contact-message"
                 className="micro-label mb-2 block text-[#a7aaa0]"
               >
-                ¿Qué tienes en mente?
+                Mensaje
               </label>
               <textarea
                 id="contact-message"
@@ -175,7 +176,7 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
                 required
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                placeholder="Cuéntame sobre el proyecto, automatización o reto..."
+                placeholder="Indica brevemente el proyecto, la tarea a automatizar o el puesto."
                 className="w-full resize-none rounded-xl border border-[#f0f0e8]/15 bg-[#10110f] px-4 py-3 text-sm text-[#f0f0e8] placeholder:text-[#a7aaa0]/60 focus:border-[#c6f277] focus:outline-none transition-colors"
               />
             </div>
@@ -185,7 +186,7 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
               className="flex w-full items-center justify-center gap-2 rounded-full bg-[#c6f277] px-6 py-3.5 text-sm font-bold text-[#182510] hover:bg-[#d8ff91] transition-colors"
             >
               <Send className="h-4 w-4" />
-              <span>Abrir en mi cliente de correo</span>
+              <span>Abrir borrador en mi correo</span>
             </button>
           </form>
         </div>
@@ -194,6 +195,7 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
         <div className="mt-8 space-y-2 border-t border-[#f0f0e8]/10 pt-5 text-xs font-mono text-[#a7aaa0]">
           <a
             href={PORTFOLIO_IDENTITY.phoneHref}
+            aria-label={`Llamar al ${PORTFOLIO_IDENTITY.phone}`}
             className="flex items-center justify-between rounded-lg px-2 py-1.5 hover:bg-[#181c15] hover:text-[#c6f277] transition-colors"
           >
             <span className="flex items-center gap-2">
@@ -206,6 +208,7 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
             href={PORTFOLIO_IDENTITY.github}
             target="_blank"
             rel="noreferrer"
+            aria-label="Abrir perfil de GitHub en una pestaña nueva"
             className="flex items-center justify-between rounded-lg px-2 py-1.5 hover:bg-[#181c15] hover:text-[#c6f277] transition-colors"
           >
             <span>github.com/Sadek2110</span>

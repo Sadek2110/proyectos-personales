@@ -197,7 +197,7 @@ export function AboutSection() {
             <img
               ref={studioImgRef}
               src="/media/studio-ceuta.jpg"
-              alt="Espacio de trabajo y código en Ceuta"
+              alt="Escritorio oscuro con un monitor mostrando código y una ventana con vistas nocturnas a la costa"
               loading="lazy"
               decoding="async"
               className="h-full w-full scale-[1.14] object-cover brightness-90 transition-all duration-700 ease-out group-hover:brightness-100 will-change-transform"
@@ -207,8 +207,8 @@ export function AboutSection() {
               className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090c0a]/85 via-transparent to-transparent"
             />
             <figcaption className="absolute inset-x-4 bottom-3.5 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-[#f0f0e8]/80">
-              <span>Ceuta, España</span>
-              <span className="text-[#c6f277]">DAW 2026</span>
+              <span>Sadek Ben Jouda</span>
+              <span className="text-[#c6f277]">Ceuta, España</span>
             </figcaption>
           </figure>
 
@@ -218,7 +218,7 @@ export function AboutSection() {
               <RevealText
                 as="h2"
                 mode="words"
-                lines={['Curiosidad.', 'Código. Propósito.']}
+                lines={['Programo apps web', 'y automatizo tareas.']}
                 className="font-editorial text-[clamp(2.25rem,4.8vw,4rem)] font-extrabold leading-[1.04] text-[#f0f0e8]"
               />
 
@@ -235,7 +235,7 @@ export function AboutSection() {
             {/* Horizontal 4-Step Interactive Process Strip + Unified Detail Box */}
             <div className="workflow-strip space-y-3">
               <div className="flex items-center justify-between">
-                <span className="micro-label text-[#a7aaa0]">DE LA IDEA AL CÓDIGO</span>
+                <span className="micro-label text-[#a7aaa0]">CÓMO ABORDO UN PROYECTO</span>
                 <span className="font-mono text-[11px] text-[#c6f277]">
                   {currentStep.step} / 04
                 </span>
@@ -243,7 +243,7 @@ export function AboutSection() {
 
               <div
                 role="tablist"
-                aria-label="Proceso de trabajo"
+                aria-label="Fases de un proyecto"
                 className="grid grid-cols-2 gap-2.5 sm:grid-cols-4"
               >
                 {ABOUT_DATA.workflow.map((item, idx) => {

@@ -195,7 +195,7 @@ export function HeroSection({ ready, onOpenContact, onOpenTerminal }: HeroSectio
             <div className="flex flex-wrap items-center gap-3.5 opacity-0">
               <MagneticButton
                 onClick={() => scrollToSection('proyectos')}
-                cursorLabel="EXPLORAR"
+                cursorLabel="PROYECTOS"
                 className="gap-2.5 rounded-full bg-[#c6f277] px-7 py-4 text-sm md:text-base font-bold text-[#182510] hover:bg-[#d8ff91] transition-colors"
               >
                 <span>Ver proyectos</span>
@@ -204,22 +204,24 @@ export function HeroSection({ ready, onOpenContact, onOpenTerminal }: HeroSectio
 
               <MagneticButton
                 onClick={onOpenContact}
-                cursorLabel="ABRIR"
+                cursorLabel="CONTACTO"
+                ariaLabel="Abrir formulario de contacto"
                 className="gap-2 rounded-full border border-[#f0f0e8]/20 bg-[#10110f]/75 px-6 py-4 text-sm md:text-base font-semibold text-[#f0f0e8] backdrop-blur-md hover:border-[#c6f277]/60 hover:text-[#c6f277] transition-colors"
               >
-                <span>Hablemos</span>
+                <span>Enviar mensaje</span>
                 <ArrowUpRight className="h-4 w-4" />
               </MagneticButton>
 
               <button
                 type="button"
+                aria-label="Abrir terminal interactiva"
                 onClick={() => {
                   playClickPulse();
                   onOpenTerminal();
                 }}
                 onMouseEnter={() => {
                   playHoverTick();
-                  setCursor('pill', 'EJECUTAR');
+                  setCursor('pill', 'ABRIR');
                   setProjectHover('#d8ff91', 3);
                 }}
                 onMouseLeave={() => {
@@ -228,7 +230,7 @@ export function HeroSection({ ready, onOpenContact, onOpenTerminal }: HeroSectio
                 }}
                 className="rounded-full border border-[#f0f0e8]/15 bg-[#10110f]/75 px-4 py-4 font-mono text-xs text-[#b5c1a7] hover:border-[#c6f277]/50 hover:text-[#c6f277] transition-colors"
               >
-                &gt;_ Terminal
+                &gt;_ Abrir terminal
               </button>
             </div>
           </div>
@@ -244,7 +246,7 @@ export function HeroSection({ ready, onOpenContact, onOpenTerminal }: HeroSectio
           <span className="micro-label text-[#f0f0e8]">{PORTFOLIO_IDENTITY.locationEdu}</span>
           <span className="hidden sm:inline text-[#f0f0e8]/25">/</span>
           <span className="hidden sm:inline micro-label text-[#a7aaa0]">
-            01 / INTRODUCCIÓN
+            01 / INICIO
           </span>
         </div>
 
@@ -261,7 +263,7 @@ export function HeroSection({ ready, onOpenContact, onOpenTerminal }: HeroSectio
           onMouseLeave={resetCursor}
           className="group flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#b5c1a7] hover:text-[#c6f277] transition-colors"
         >
-          <span>Desliza para explorar</span>
+          <span>Bajar a Sobre mí</span>
           <ArrowDown className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-y-1" />
         </button>
       </div>

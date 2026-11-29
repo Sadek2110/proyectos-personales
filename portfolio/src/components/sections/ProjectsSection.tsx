@@ -392,7 +392,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
           />
           <div className="projects-header-reveal flex flex-wrap items-center justify-between gap-4">
             <ScrambleLabel
-              text="03 / ARCHIVO SELECCIONADO"
+              text="03 / PROYECTOS EN GITHUB"
               className="micro-label block text-[#c6f277]"
             />
 
@@ -444,12 +444,12 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
               <RevealText
                 as="h2"
                 mode="words"
-                lines={['Proyectos reales,', 'construidos para usar.']}
+                lines={['Qué he construido', 'y cómo está montado.']}
                 className="font-editorial text-[clamp(2rem,3.6vw,3.3rem)] font-extrabold leading-[1.04] text-[#f0f0e8]"
               />
               <p className="text-sm leading-relaxed text-[#b5c1a7]">
-                Pasa el cursor por cualquier nombre para sacar su carta del montón, arrastra la
-                superior o haz clic para abrir su arquitectura.
+                Pasa el cursor por un proyecto para subir su carta, arrastra la de arriba para
+                cambiar o haz clic para abrir la ficha.
               </p>
             </div>
 
@@ -480,7 +480,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                           selectIndex(idx);
                         }
                       }, 40);
-                      setCursor('pill', 'VER');
+                      setCursor('pill', isCurrent ? 'ABRIR' : 'VER');
                       setProjectHover(project.accentHex, project.morphPreset);
                     }}
                     onMouseLeave={() => {
@@ -560,7 +560,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                     setCursor('pointer');
                   }}
                   onMouseLeave={resetCursor}
-                  aria-label="Siguiente proyecto"
+                  aria-label="Proyecto siguiente"
                   className="flex h-10 w-10 items-center justify-center rounded-full border border-[#f0f0e8]/15 bg-[#121511]/90 text-[#f0f0e8] hover:border-[#c6f277] hover:text-[#c6f277] transition-colors"
                 >
                   <ArrowRight className="h-4 w-4" />
@@ -575,13 +575,14 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                 }}
                 onMouseEnter={() => {
                   playHoverTick();
-                  setCursor('pill', 'VER');
+                  setCursor('pill', 'ABRIR');
                 }}
                 onMouseLeave={resetCursor}
+                aria-label={`Abrir ficha completa de ${activeProject.name}`}
                 className="inline-flex items-center gap-2 rounded-full bg-[#c6f277] px-5 py-2.5 text-xs md:text-sm font-bold text-[#182510] hover:bg-[#d8ff91] transition-colors"
               >
                 <Layers className="h-3.5 w-3.5" />
-                <span>Ver arquitectura</span>
+                <span>Ver ficha completa</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </button>
             </div>
@@ -591,7 +592,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
           <div
             ref={deckWrapRef}
             tabIndex={0}
-            aria-label="Montón interactivo de tarjetas de proyectos. Usa flecha izquierda o derecha para pasar de carta."
+            aria-label="Tarjetas de proyectos. Usa las flechas izquierda o derecha para cambiar de proyecto y Enter para abrir su ficha."
             onKeyDown={(e) => {
               if (e.key === 'ArrowRight') {
                 e.preventDefault();
@@ -650,7 +651,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                     }}
                     onMouseEnter={() => {
                       if (isFront) {
-                        setCursor('pill', isDragging ? 'SUELTA' : 'ARRASTRA / VER');
+                        setCursor('pill', isDragging ? 'SUELTA' : 'ARRASTRA / ABRIR');
                         setProjectHover(project.accentHex, project.morphPreset);
                       } else {
                         setCursor('pointer');
