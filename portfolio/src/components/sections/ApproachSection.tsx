@@ -282,16 +282,11 @@ export function ApproachSection() {
       return (
         <SpotlightCard className="w-full max-w-[480px] rounded-3xl border border-[#c6f277]/30 bg-[#131b16]/95 p-6 lg:p-7 shadow-[0_28px_80px_rgba(0,0,0,0.62)] md:backdrop-blur-md">
           <div className="space-y-4">
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-2xl border border-[#c6f277]/40 bg-[#c6f277]/10 text-[#c6f277]">
-                  <Icon className="h-4 w-4" />
-                </span>
-                <span className="micro-label text-[#c6f277]">{stage.code}</span>
-              </div>
-              <span className="rounded-full border border-[#f0f0e8]/15 bg-[#0c110e] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#a7aaa0]">
-                Paso 0{index + 1}
+            <div className="flex items-center gap-3">
+              <span className="flex h-10 w-10 items-center justify-center rounded-2xl border border-[#c6f277]/40 bg-[#c6f277]/10 text-[#c6f277]">
+                <Icon className="h-4 w-4" />
               </span>
+              <span className="micro-label text-[#c6f277]">{stage.code}</span>
             </div>
 
             <div>
@@ -329,7 +324,7 @@ export function ApproachSection() {
             <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#f0f0e8]/10 pb-3.5">
               <div className="space-y-0.5">
                 <span className="micro-label block text-[#c6f277]">
-                  03 / DESPLIEGUE · VPS + EASYPANEL
+                  VPS + EasyPanel
                 </span>
                 <h3 className="font-editorial text-xl lg:text-2xl font-extrabold leading-[1.08] text-[#f0f0e8]">
                   {activeTopology.name}
@@ -370,14 +365,13 @@ export function ApproachSection() {
                   className="rounded-2xl border border-[#f0f0e8]/10 bg-[#0e1511]/90 p-3.5 transition-colors hover:border-[#c6f277]/40"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[11px] text-[#c6f277]">{step.code}</span>
+                    <p className="font-editorial text-sm font-bold text-[#f0f0e8]">
+                      {step.title}
+                    </p>
                     {idx < activeTopology.steps.length - 1 && (
                       <ArrowRight className="h-3 w-3 text-[#c6f277]/55" />
                     )}
                   </div>
-                  <p className="mt-1.5 font-editorial text-sm font-bold text-[#f0f0e8]">
-                    {step.title}
-                  </p>
                   <p className="mt-0.5 font-mono text-[11px] text-[#c6f277]">{step.tech}</p>
                   <p className="mt-1 text-xs leading-relaxed text-[#a7aaa0]">{step.detail}</p>
                 </div>
@@ -393,7 +387,7 @@ export function ApproachSection() {
       <SpotlightCard className="w-full max-w-[500px] rounded-3xl border border-[#c6f277]/30 bg-[#131b16]/95 p-5 lg:p-6 shadow-[0_28px_80px_rgba(0,0,0,0.62)] md:backdrop-blur-md">
         <div className="space-y-4">
           <div className="border-b border-[#f0f0e8]/10 pb-3">
-            <span className="micro-label block text-[#c6f277]">04 / HERRAMIENTAS</span>
+            <span className="micro-label block text-[#c6f277]">Herramientas</span>
             <h3 className="mt-0.5 font-editorial text-xl lg:text-2xl font-extrabold leading-[1.08] text-[#f0f0e8]">
               Lo que uso en el día a día.
             </h3>
@@ -405,11 +399,10 @@ export function ApproachSection() {
                 key={group.title}
                 className="rounded-2xl border border-[#f0f0e8]/10 bg-[#0e1511]/90 p-3.5"
               >
-                <div className="flex items-center justify-between pb-2">
+                <div className="pb-2">
                   <h4 className="font-editorial text-sm font-bold text-[#f0f0e8]">
                     {group.title}
                   </h4>
-                  <span className="font-mono text-[11px] text-[#c6f277]">{group.index}</span>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {group.items.map((tool) => (
@@ -491,7 +484,6 @@ export function ApproachSection() {
                           : 'bg-[#f0f0e8]/35'
                     }`}
                   />
-                  <span className="font-semibold">{stop.code}</span>
                   <span>{stop.label}</span>
                 </button>
               );
@@ -506,7 +498,7 @@ export function ApproachSection() {
             />
             <div>
               <ScrambleLabel
-                text="04 / MÁS ALLÁ DEL LOCALHOST"
+                text="Enfoque"
                 className="micro-label block text-[#c6f277]"
               />
               <h2 className="mt-1 font-editorial text-[clamp(1.65rem,2.8vw,2.4rem)] font-extrabold leading-[1.06] text-[#f0f0e8]">
@@ -552,7 +544,7 @@ export function ApproachSection() {
               className="mb-5 h-px w-full bg-gradient-to-r from-[#c6f277]/60 via-[#f0f0e8]/20 to-transparent"
             />
             <ScrambleLabel
-              text="04 / MÁS ALLÁ DEL LOCALHOST"
+              text="Enfoque"
               className="micro-label block text-[#c6f277]"
             />
             <h2 className="mt-2 font-editorial text-[clamp(2rem,6vw,3.4rem)] font-extrabold leading-[1.06] text-[#f0f0e8]">

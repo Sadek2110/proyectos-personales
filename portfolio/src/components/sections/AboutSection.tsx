@@ -177,13 +177,6 @@ export function AboutSection() {
               text={ABOUT_DATA.eyebrow}
               className="micro-label block text-[#c6f277]"
             />
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px] uppercase tracking-[0.14em] text-[#a7aaa0]">
-              <span>CEUTA, ESPAÑA</span>
-              <span className="text-[#f0f0e8]/20">·</span>
-              <span className="text-[#c6f277]">DAW 2026</span>
-              <span className="hidden sm:inline text-[#f0f0e8]/20">·</span>
-              <span className="hidden sm:inline text-[#f0f0e8]/85">WEB · AUTOMATIZACIÓN · IA</span>
-            </div>
           </div>
         </div>
 
@@ -204,12 +197,8 @@ export function AboutSection() {
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090c0a]/85 via-transparent to-transparent"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090c0a]/60 via-transparent to-transparent"
             />
-            <figcaption className="absolute inset-x-4 bottom-3.5 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-[#f0f0e8]/80">
-              <span>Sadek Ben Jouda</span>
-              <span className="text-[#c6f277]">Ceuta, España</span>
-            </figcaption>
           </figure>
 
           {/* Right: Compact Headline + 2-Col Bio + Horizontal Interactive 4-Step Process */}
@@ -235,10 +224,7 @@ export function AboutSection() {
             {/* Horizontal 4-Step Interactive Process Strip + Unified Detail Box */}
             <div className="workflow-strip space-y-3">
               <div className="flex items-center justify-between">
-                <span className="micro-label text-[#a7aaa0]">CÓMO ABORDO UN PROYECTO</span>
-                <span className="font-mono text-[11px] text-[#c6f277]">
-                  {currentStep.step} / 04
-                </span>
+                <span className="text-xs font-medium text-[#a7aaa0]">Cómo abordo un proyecto</span>
               </div>
 
               <div
@@ -269,20 +255,17 @@ export function AboutSection() {
                         resetCursor();
                         setProjectHover(null, 0);
                       }}
-                      className={`workflow-step-tab rounded-xl border px-4 py-3 text-left transition-all duration-300 md:backdrop-blur-md ${
+                      className={`workflow-step-tab rounded-xl border px-4 py-3.5 text-left transition-all duration-300 md:backdrop-blur-md ${
                         isActive
                           ? 'border-[#c6f277]/60 bg-[#161c14]/95'
                           : 'border-[#f0f0e8]/10 bg-[#121511]/90 hover:border-[#c6f277]/35'
                       }`}
                     >
                       <span
-                        className={`block font-mono text-[11px] font-semibold ${
-                          isActive ? 'text-[#c6f277]' : 'text-[#a7aaa0]'
+                        className={`block font-editorial text-base md:text-lg font-bold transition-colors ${
+                          isActive ? 'text-[#c6f277]' : 'text-[#f0f0e8]'
                         }`}
                       >
-                        {item.step}
-                      </span>
-                      <span className="mt-1 block font-editorial text-base md:text-lg font-bold text-[#f0f0e8]">
                         {item.title}
                       </span>
                     </SpotlightCard>
@@ -296,8 +279,8 @@ export function AboutSection() {
                   ref={activePanelRef}
                   className="flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:gap-4"
                 >
-                  <span className="shrink-0 font-mono text-xs font-semibold text-[#c6f277]">
-                    {currentStep.step} · {currentStep.title.toUpperCase()}
+                  <span className="shrink-0 font-editorial text-sm font-bold text-[#c6f277]">
+                    {currentStep.title}
                   </span>
                   <p className="text-sm leading-relaxed text-[#b5c1a7]">
                     {currentStep.description}

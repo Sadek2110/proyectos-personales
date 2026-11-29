@@ -25,10 +25,10 @@ interface ProjectsSectionProps {
   onSelectProject: (project: ProjectItem) => void;
 }
 
-const FILTER_TABS: Array<{ key: ProjectCategory; label: string; count: string }> = [
-  { key: 'Todos', label: 'Todos', count: '06' },
-  { key: 'Desarrollo web', label: 'Desarrollo web', count: '04' },
-  { key: 'Automatización', label: 'Automatización', count: '02' },
+const FILTER_TABS: Array<{ key: ProjectCategory; label: string }> = [
+  { key: 'Todos', label: 'Todos' },
+  { key: 'Desarrollo web', label: 'Desarrollo web' },
+  { key: 'Automatización', label: 'Automatización' },
 ];
 
 // Organic resting offsets for cards piled underneath (alternating left/right so the pile is clearly visible)
@@ -392,7 +392,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
           />
           <div className="projects-header-reveal flex flex-wrap items-center justify-between gap-4">
             <ScrambleLabel
-              text="03 / PROYECTOS EN GITHUB"
+              text="Proyectos"
               className="micro-label block text-[#c6f277]"
             />
 
@@ -422,13 +422,6 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                     }`}
                   >
                     <span>{tab.label}</span>
-                    <span
-                      className={`font-mono text-[10px] ${
-                        active ? 'text-[#182510]/80' : 'text-[#a7aaa0]'
-                      }`}
-                    >
-                      ({tab.count})
-                    </span>
                   </button>
                 );
               })}
@@ -497,13 +490,6 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <span
-                        className={`font-mono text-[11px] font-semibold transition-colors ${
-                          isCurrent ? 'text-[#c6f277]' : 'text-[#a7aaa0]/70 group-hover:text-[#c6f277]'
-                        }`}
-                      >
-                        {project.index}
-                      </span>
-                      <span
                         className={`truncate font-editorial text-base font-bold transition-transform duration-300 ${
                           isCurrent ? 'translate-x-1.5 text-[#f0f0e8]' : 'group-hover:translate-x-1.5'
                         }`}
@@ -546,11 +532,11 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                 >
                   <ArrowLeft className="h-4 w-4" />
                 </button>
-                <span className="min-w-[54px] text-center font-mono text-xs text-[#b5c1a7]">
+                <span className="min-w-[44px] text-center font-mono text-xs text-[#b5c1a7]">
                   <span className="text-[#c6f277] font-semibold">
-                    {String(safeIndex + 1).padStart(2, '0')}
+                    {safeIndex + 1}
                   </span>{' '}
-                  / {String(filteredProjects.length).padStart(2, '0')}
+                  / {filteredProjects.length}
                 </span>
                 <button
                   type="button"
@@ -694,10 +680,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                               aria-hidden="true"
                               className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b0e0a]/90 via-[#0b0e0a]/20 to-transparent"
                             />
-                            <div className="absolute inset-x-3.5 bottom-3 flex items-center justify-between gap-2">
-                              <span className="rounded-full border border-[#c6f277]/45 bg-[#0c0f0b]/90 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#c6f277]">
-                                {project.index}
-                              </span>
+                            <div className="absolute inset-x-3.5 bottom-3 flex items-center justify-end gap-2">
                               <span className="rounded-full border border-[#f0f0e8]/20 bg-[#0c0f0b]/90 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#f0f0e8]/90">
                                 {project.status}
                               </span>

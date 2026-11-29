@@ -115,10 +115,6 @@ export function ProjectDrawer({ project, onClose, onNavigate }: ProjectDrawerPro
               <span>Arquitectura</span>
             </button>
           </div>
-
-          <span className="hidden sm:inline font-mono text-[11px] uppercase tracking-[0.16em] text-[#a7aaa0]">
-            {project.category}
-          </span>
         </div>
 
         {/* Main Interactive Stage Area */}
@@ -253,9 +249,6 @@ export function ProjectDrawer({ project, onClose, onNavigate }: ProjectDrawerPro
                 : 'Diagrama de componentes'}
             </span>
           </span>
-          <span className="font-mono text-xs font-semibold text-[#c6f277]">
-            {project.index} / 06
-          </span>
         </div>
       </div>
 
@@ -267,7 +260,6 @@ export function ProjectDrawer({ project, onClose, onNavigate }: ProjectDrawerPro
         {/* Sticky Top Bar */}
         <div className="sticky top-0 z-20 flex items-center justify-between border-b border-[#f0f0e8]/10 bg-[#121611]/95 px-6 py-4 backdrop-blur-md md:px-8">
           <div className="flex items-center gap-3">
-            <span className="font-mono text-xs text-[#c6f277]">{project.index} / PROYECTO</span>
             <span className="rounded-full border border-[#c6f277]/30 bg-[#c6f277]/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#c6f277]">
               {project.status}
             </span>

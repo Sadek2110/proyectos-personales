@@ -4,7 +4,6 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { PORTFOLIO_IDENTITY } from '../../data/portfolioData';
 import { RevealText } from '../ui/RevealText';
-import { ScrambleLabel } from '../ui/ScrambleLabel';
 import { MagneticButton } from '../ui/MagneticButton';
 import { playClickPulse, playConfirmChime, playHoverTick } from '../../utils/audio';
 import { resetCursor, setCursor } from '../../store/experienceState';
@@ -121,14 +120,7 @@ export function ContactSection({ onOpenContact }: ContactSectionProps) {
         className="flex min-h-screen lg:h-screen w-full flex-col justify-between bg-[#c6f277] px-5 pt-24 pb-7 text-[#182510] md:px-10 lg:px-14 xl:pr-24 will-change-transform shadow-[0_-30px_90px_rgba(198,242,119,0.16)]"
       >
         <div className="mx-auto flex h-full w-full max-w-7xl flex-col justify-between gap-6">
-          {/* Top chapter line */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#182510]/20 pb-4">
-            <ScrambleLabel
-              text="05 / CONTACTO"
-              className="micro-label text-[#263d17] font-semibold"
-            />
-            <span className="micro-label text-[#263d17]">{PORTFOLIO_IDENTITY.locationEdu}</span>
-          </div>
+          <div aria-hidden="true" className="h-2" />
 
           {/* Center Hero Finale + Prominent Magnetic Circular CTA */}
           <div className="grid flex-1 grid-cols-1 items-center gap-8 py-4 lg:grid-cols-12 lg:py-0">
@@ -160,16 +152,12 @@ export function ContactSection({ onOpenContact }: ContactSectionProps) {
                   <MagneticButton
                     onClick={onOpenContact}
                     strength={0.35}
-                    cursorLabel="ESCRIBIR"
-                    ariaLabel="Abrir formulario para escribir a Sadek"
-                    className="group relative flex h-52 w-52 xl:h-64 xl:w-64 flex-col items-center justify-center gap-2.5 rounded-full bg-[#182510] text-[#c6f277] shadow-[0_32px_85px_rgba(24,37,16,0.36)] ring-2 ring-[#182510] hover:bg-[#1f3114] hover:scale-[1.02] transition-all duration-300"
+                    cursorLabel="HÁBLAME"
+                    ariaLabel="Abrir formulario para hablar con Sadek"
+                    className="group relative flex h-52 w-52 xl:h-64 xl:w-64 flex-col items-center justify-center gap-3 rounded-full bg-[#182510] text-[#c6f277] shadow-[0_32px_85px_rgba(24,37,16,0.36)] ring-2 ring-[#182510] hover:bg-[#1f3114] hover:scale-[1.02] transition-all duration-300"
                   >
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#c6f277]/35 bg-[#c6f277]/10 px-3 py-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#c6f277]">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#c6f277]" />
-                      ABRIR FORMULARIO
-                    </span>
                     <span className="font-editorial text-3xl xl:text-4xl font-extrabold tracking-tight text-[#f0f0e8]">
-                      Escribir
+                      Háblame
                     </span>
                     <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#c6f277] text-[#182510] transition-transform duration-300 group-hover:scale-110">
                       <ArrowUpRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

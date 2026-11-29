@@ -128,26 +128,26 @@ export function TerminalModal({ open, onClose }: TerminalModalProps) {
         break;
 
       case 'projects':
-        out.push({ type: 'accent', text: 'ARCHIVO SELECCIONADO (06):' });
+        out.push({ type: 'accent', text: 'PROYECTOS EN GITHUB:' });
         PROJECTS.forEach((p) => {
           out.push({
             type: 'out',
-            text: `  [${p.index}] ${p.name} (${p.category}) — ${p.github}`,
+            text: `  - ${p.name} (${p.category}) — ${p.github}`,
           });
         });
         break;
 
       case 'skills':
         TOOLBOX_GROUPS.forEach((g) => {
-          out.push({ type: 'accent', text: `${g.index} / ${g.title.toUpperCase()}:` });
+          out.push({ type: 'accent', text: `${g.title.toUpperCase()}:` });
           out.push({ type: 'out', text: `  ${g.items.join(' · ')}` });
         });
         break;
 
       case 'infra':
-        out.push({ type: 'accent', text: 'MÁS ALLÁ DEL LOCALHOST:' });
+        out.push({ type: 'accent', text: 'DESPLIEGUE:' });
         PIPELINE_STAGES.forEach((s) => {
-          out.push({ type: 'out', text: `  ${s.code} [${s.title}] -> ${s.description}` });
+          out.push({ type: 'out', text: `  ${s.title} -> ${s.description}` });
         });
         break;
 

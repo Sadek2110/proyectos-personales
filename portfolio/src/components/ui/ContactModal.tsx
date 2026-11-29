@@ -73,12 +73,9 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
       >
         <div>
           <div className="flex items-center justify-between border-b border-[#f0f0e8]/10 pb-5">
-            <div>
-              <p className="micro-label text-[#c6f277]">05 / CONTACTO DIRECTO</p>
-              <h3 className="mt-1 font-editorial text-3xl font-extrabold text-[#f0f0e8]">
-                Escríbeme.
-              </h3>
-            </div>
+            <h3 className="font-editorial text-3xl font-extrabold text-[#f0f0e8]">
+              Háblame.
+            </h3>
             <button
               type="button"
               onClick={() => {

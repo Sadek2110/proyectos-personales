@@ -51,7 +51,7 @@ export function ProgressRail() {
                     : 'text-[#a7aaa0]'
               }`}
             >
-              {chap.code} · {chap.label}
+              {chap.label}
             </span>
             <span
               className={`block rounded-full transition-all duration-300 ${

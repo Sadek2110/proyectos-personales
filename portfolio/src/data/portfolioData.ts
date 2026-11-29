@@ -54,7 +54,7 @@ export const PORTFOLIO_IDENTITY = {
 };
 
 export const ABOUT_DATA = {
-  eyebrow: '02 / SOBRE MÍ',
+  eyebrow: 'Sobre mí',
   headline: 'Programo apps web y automatizo tareas.',
   bioParagraph1:
     'Soy Sadek, desarrollador web de Ceuta y titulado en Desarrollo de Aplicaciones Web (DAW 2026). Construyo aplicaciones completas, desde paneles de gestión y plataformas con roles hasta apps de entrenamiento.',
@@ -301,21 +301,21 @@ export const PROJECTS: ProjectItem[] = [
 
 export const PIPELINE_STAGES = [
   {
-    code: '01 / CÓDIGO',
+    code: 'Código',
     title: 'Git + GitHub',
     description:
       'Cada proyecto parte de un repositorio ordenado en GitHub, listo para revisar cambios y arrancar en cualquier equipo.',
     ringTag: 'ANILLO INTERIOR',
   },
   {
-    code: '02 / EMPAQUETADO',
+    code: 'Empaquetado',
     title: 'Docker',
     description:
       'Empaqueto cada servicio en contenedores para que se comporte igual en mi equipo que en el servidor.',
     ringTag: 'ANILLO MEDIO',
   },
   {
-    code: '03 / DESPLIEGUE',
+    code: 'Despliegue',
     title: 'VPS + EasyPanel',
     description:
       'Publico cada contenedor en un VPS con EasyPanel: dominio propio, HTTPS, secretos aparte y logs a mano para depurar.',

@@ -22,9 +22,9 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { id: 'sobre-mi', label: 'Sobre mí', code: '02', beat: 1 },
-  { id: 'proyectos', label: 'Proyectos', code: '03', beat: 2 },
-  { id: 'enfoque', label: 'Enfoque', code: '04', beat: 3 },
+  { id: 'sobre-mi', label: 'Sobre mí', beat: 1 },
+  { id: 'proyectos', label: 'Proyectos', beat: 2 },
+  { id: 'enfoque', label: 'Enfoque', beat: 3 },
 ];
 
 export function Navbar({ onOpenTerminal, onOpenContact }: NavbarProps) {
@@ -159,15 +159,6 @@ export function Navbar({ onOpenTerminal, onOpenContact }: NavbarProps) {
                     }`}
                   >
                     <span>{link.label}</span>
-                    <span
-                      className={`font-mono text-[10px] ${
-                        inLimeZone
-                          ? 'text-[#263d17]/75 group-hover:text-[#182510]'
-                          : 'text-[#a7aaa0] group-hover:text-[#c6f277]'
-                      }`}
-                    >
-                      {link.code}
-                    </span>
                   </button>
                 </li>
               );
@@ -257,7 +248,7 @@ export function Navbar({ onOpenTerminal, onOpenContact }: NavbarProps) {
                   : 'bg-[#c6f277] text-[#182510] hover:bg-[#d8ff91]'
               }`}
             >
-              <span>Hablemos</span>
+              <span>Háblame</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
             </button>
 
@@ -292,12 +283,11 @@ export function Navbar({ onOpenTerminal, onOpenContact }: NavbarProps) {
         >
           <div className="flex h-full flex-col justify-between overflow-y-auto px-6 pt-28 pb-10">
             <div className="space-y-4">
-              <p className="micro-label text-[#c6f277]">NAVEGACIÓN</p>
               <div className="flex flex-col divide-y divide-[#f0f0e8]/10 border-y border-[#f0f0e8]/10">
                 {[
-                  { id: 'inicio', label: 'Inicio', code: '01' },
+                  { id: 'inicio', label: 'Inicio' },
                   ...NAV_LINKS,
-                  { id: 'contacto', label: 'Hablemos', code: '05' },
+                  { id: 'contacto', label: 'Contacto' },
                 ].map((item) => (
                   <button
                     key={item.id}
@@ -308,7 +298,6 @@ export function Navbar({ onOpenTerminal, onOpenContact }: NavbarProps) {
                     <span className="font-editorial text-3xl font-bold text-[#f0f0e8]">
                       {item.label}
                     </span>
-                    <span className="font-mono text-xs text-[#c6f277]">{item.code}</span>
                   </button>
                 ))}
               </div>

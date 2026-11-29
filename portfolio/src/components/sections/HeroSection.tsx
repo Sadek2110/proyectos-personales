@@ -24,7 +24,6 @@ interface HeroSectionProps {
 
 export function HeroSection({ ready, onOpenContact, onOpenTerminal }: HeroSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
-  const topLineRef = useRef<HTMLDivElement>(null);
   const eyebrowRef = useRef<HTMLDivElement>(null);
   const line1Ref = useRef<HTMLSpanElement>(null);
   const line2Ref = useRef<HTMLSpanElement>(null);
@@ -41,7 +40,6 @@ export function HeroSection({ ready, onOpenContact, onOpenTerminal }: HeroSectio
       if (reduced) {
         gsap.set(
           [
-            topLineRef.current,
             eyebrowRef.current,
             line1Ref.current,
             line2Ref.current,
@@ -56,17 +54,11 @@ export function HeroSection({ ready, onOpenContact, onOpenTerminal }: HeroSectio
       const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
 
       tl.fromTo(
-        topLineRef.current,
-        { scaleX: 0, transformOrigin: 'left center', opacity: 0.4 },
-        { scaleX: 1, opacity: 1, duration: 0.72 },
-        0
+        eyebrowRef.current,
+        { opacity: 0, y: 14 },
+        { opacity: 1, y: 0, duration: 0.55 },
+        0.04
       )
-        .fromTo(
-          eyebrowRef.current,
-          { opacity: 0, y: 14 },
-          { opacity: 1, y: 0, duration: 0.55 },
-          0.08
-        )
         .fromTo(
           [line1Ref.current, line2Ref.current],
           {
@@ -142,17 +134,7 @@ export function HeroSection({ ready, onOpenContact, onOpenTerminal }: HeroSectio
       ref={sectionRef}
       className="relative flex min-h-screen flex-col justify-between px-5 pt-28 pb-10 md:px-10 lg:px-14 xl:pr-24"
     >
-      {/* Top editorial hairline metadata */}
-      <div className="mx-auto w-full max-w-7xl">
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-4">
-          <span className="micro-label text-[#b5c1a7]">{PORTFOLIO_IDENTITY.toplineLeft}</span>
-          <span className="micro-label text-[#c6f277]">{PORTFOLIO_IDENTITY.toplineRight}</span>
-        </div>
-        <div
-          ref={topLineRef}
-          className="h-px w-full bg-gradient-to-r from-[#c6f277]/45 via-[#f0f0e8]/15 to-transparent opacity-0"
-        />
-      </div>
+      <div aria-hidden="true" className="h-2" />
 
       {/* Main Hero Display — clean, confident editorial framing over night water */}
       <div className="mx-auto my-auto w-full max-w-7xl py-12">
@@ -208,7 +190,7 @@ export function HeroSection({ ready, onOpenContact, onOpenTerminal }: HeroSectio
                 ariaLabel="Abrir formulario de contacto"
                 className="gap-2 rounded-full border border-[#f0f0e8]/20 bg-[#10110f]/75 px-6 py-4 text-sm md:text-base font-semibold text-[#f0f0e8] backdrop-blur-md hover:border-[#c6f277]/60 hover:text-[#c6f277] transition-colors"
               >
-                <span>Enviar mensaje</span>
+                <span>Háblame</span>
                 <ArrowUpRight className="h-4 w-4" />
               </MagneticButton>
 
@@ -237,19 +219,11 @@ export function HeroSection({ ready, onOpenContact, onOpenTerminal }: HeroSectio
         </div>
       </div>
 
-      {/* Bottom Hero Metadata Bar */}
+      {/* Bottom Hero Bar */}
       <div
         ref={bottomBarRef}
-        className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-4 border-t border-[#f0f0e8]/10 pt-5 opacity-0"
+        className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-end gap-4 border-t border-[#f0f0e8]/10 pt-5 opacity-0"
       >
-        <div className="flex items-center gap-3">
-          <span className="micro-label text-[#f0f0e8]">{PORTFOLIO_IDENTITY.locationEdu}</span>
-          <span className="hidden sm:inline text-[#f0f0e8]/25">/</span>
-          <span className="hidden sm:inline micro-label text-[#a7aaa0]">
-            01 / INICIO
-          </span>
-        </div>
-
         <button
           type="button"
           onClick={() => {
@@ -261,9 +235,9 @@ export function HeroSection({ ready, onOpenContact, onOpenTerminal }: HeroSectio
             setCursor('pointer');
           }}
           onMouseLeave={resetCursor}
-          className="group flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#b5c1a7] hover:text-[#c6f277] transition-colors"
+          className="group flex items-center gap-2 text-xs font-medium tracking-[0.06em] text-[#b5c1a7] hover:text-[#c6f277] transition-colors"
         >
-          <span>Bajar a Sobre mí</span>
+          <span>Sobre mí</span>
           <ArrowDown className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-y-1" />
         </button>
       </div>

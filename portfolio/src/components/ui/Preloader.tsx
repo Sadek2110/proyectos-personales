@@ -77,21 +77,15 @@ export function Preloader({ onComplete }: { onComplete: () => void }) {
         <span className="font-display text-lg font-extrabold tracking-tight text-[#f0f0e8]">
           s/b<span className="text-[#c6f277]">.</span>
         </span>
-        <span className="micro-label text-[#a7aaa0]">
-          COMPILANDO SHADERS GLSL · CEUTA, ES
-        </span>
       </div>
 
       <div className="my-auto flex flex-col gap-6">
         <div className="flex items-end justify-between border-b border-[#f0f0e8]/10 pb-4">
-          <div className="space-y-1.5">
-            <p className="micro-label text-[#c6f277]">CALIBRANDO FÍSICA DE AGUA WEBGL</p>
-            <p className="font-display text-xl md:text-2xl font-semibold tracking-tight text-[#f0f0e8]">
-              Sadek Ben Jouda Akil
-            </p>
-          </div>
+          <p className="font-display text-xl md:text-2xl font-semibold tracking-tight text-[#f0f0e8]">
+            Sadek Ben Jouda Akil
+          </p>
           <span className="font-mono text-5xl md:text-7xl font-medium tracking-tighter text-[#f0f0e8] tabular-nums">
-            {String(percent).padStart(2, '0')}
+            {percent}%
           </span>
         </div>
 
@@ -103,10 +97,7 @@ export function Preloader({ onComplete }: { onComplete: () => void }) {
         </div>
       </div>
 
-      <div className="flex items-center justify-between text-[#a7aaa0]">
-        <span className="micro-label">UNA IDEA. MUCHAS POSIBILIDADES.</span>
-        <span className="micro-label text-[#c6f277]">DAW 2026</span>
-      </div>
+      <div aria-hidden="true" className="h-4" />
     </div>
   );
 }
