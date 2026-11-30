@@ -19,6 +19,7 @@
  *   GEMINI_MODEL_RESERVA  modelo si el principal se queda sin cuota (por defecto gemini-3.5-flash-lite)
  *   DATA_DIR           carpeta del estado del agente (por defecto .data; en Docker, el volumen /data)
  *   APP_URL            dirección pública (por defecto https://lifeos.dksaa.com)
+ *   BOT_API_TOKEN      token Bearer para la API REST del bot (/api/bot/v1/...)
  */
 'use strict';
 
@@ -44,6 +45,7 @@ const ENV = {
   appUrl: process.env.APP_URL || 'https://lifeos.dksaa.com',
   ingestaToken: process.env.INGESTA_TOKEN || '',
   watcherUrl: process.env.WATCHER_URL || '',
+  botToken: process.env.BOT_API_TOKEN || '',
 };
 if (!ENV.password || ENV.secret.length < 32) {
   console.error('Faltan APP_PASSWORD y/o SESSION_SECRET (>= 32 caracteres).');
@@ -193,8 +195,33 @@ function modeloDisponible() {
   return ENV.demo ? require('./demo.js').modelo : null;
 }
 
+async function refrescarWatcher() {
+  let datosWatcher = null;
+  if (ENV.watcherUrl) {
+    const r = await fetch(`${ENV.watcherUrl.replace(/\/+$/, '')}/ejecutar`, {
+      method: 'POST',
+      headers: ENV.ingestaToken ? { Authorization: `Bearer ${ENV.ingestaToken}` } : {},
+    });
+    const texto = await r.text();
+    try {
+      datosWatcher = texto ? JSON.parse(texto) : null;
+    } catch {
+      datosWatcher = { raw: texto };
+    }
+    if (!r.ok) {
+      throw new Error(datosWatcher?.error || `Error ${r.status} en Course Watcher`);
+    }
+  }
+  return {
+    disparado: Boolean(ENV.watcherUrl),
+    watcher: datosWatcher,
+    temario: agente.temario(),
+  };
+}
+
 const agente = crearAgente({
   llamarGoogle, modelo: modeloDisponible(), directorio: ENV.dataDir, urlApp: ENV.appUrl, tz: 'Europe/Madrid', igual, leerCuerpo, json,
+  botToken: ENV.botToken, refrescarWatcher,
 });
 
 // ------------------------------------------------------------------ Rutas
@@ -218,6 +245,7 @@ const servidor = http.createServer(async (req, res) => {
     if (ruta === '/login') return redirigir(res, '/login.html');
     if (req.method === 'GET' && (PUBLIC_FILES.has(ruta) || ruta.startsWith('/fonts/'))) return servirArchivo(res, ruta);
     if (ruta === '/mcp') return await agente.mcp(req, res); // se autentica con su propio token, no con la cookie
+    if (ruta === '/api/bot/v1' || ruta.startsWith('/api/bot/v1/')) return await agente.bot(req, res, url);
 
     if (ruta === '/api/ingesta/clase' && req.method === 'POST') {
       const m = /^Bearer\s+(.+)$/i.exec(req.headers.authorization || '');
@@ -266,34 +294,11 @@ const servidor = http.createServer(async (req, res) => {
 
     if (ruta === '/api/clase/refrescar' && req.method === 'POST') {
       if (!autenticado) return json(res, 401, { ok: false, error: 'Sesión caducada' });
-      let datosWatcher = null;
-      if (ENV.watcherUrl) {
-        try {
-          const r = await fetch(`${ENV.watcherUrl.replace(/\/+$/, '')}/ejecutar`, {
-            method: 'POST',
-            headers: ENV.ingestaToken ? { Authorization: `Bearer ${ENV.ingestaToken}` } : {},
-          });
-          const texto = await r.text();
-          try {
-            datosWatcher = texto ? JSON.parse(texto) : null;
-          } catch {
-            datosWatcher = { raw: texto };
-          }
-          if (!r.ok) {
-            throw new Error(datosWatcher?.error || `Error ${r.status} en Course Watcher`);
-          }
-        } catch (e) {
-          return json(res, 424, { ok: false, error: e.message });
-        }
+      try {
+        return json(res, 200, { ok: true, data: await refrescarWatcher() });
+      } catch (e) {
+        return json(res, 424, { ok: false, error: e.message });
       }
-      return json(res, 200, {
-        ok: true,
-        data: {
-          disparado: Boolean(ENV.watcherUrl),
-          watcher: datosWatcher,
-          temario: agente.temario(),
-        },
-      });
     }
 
     if (ruta.startsWith('/api/')) {

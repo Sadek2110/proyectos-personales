@@ -235,7 +235,10 @@ function crearHerramientas({ llamarGoogle, tz, ahora = () => new Date(), almacen
       nombre: 'cambiarStock', tipo: 'escritura', cambios: ['datos'],
       descripcion: 'Marca un producto como "Falta" o "En casa".',
       parametros: { type: 'object', properties: { id: { type: 'string' }, stock: { type: 'string', enum: ['Falta', 'En casa'] } }, required: ['id', 'stock'] },
-      ejecutar: ({ id, stock }) => llamarGoogle('cambiarStock', [id, stock]),
+      async ejecutar({ id, stock }) {
+        await existente((await datos()).compras, id, 'ningún producto');
+        return llamarGoogle('cambiarStock', [id, stock]);
+      },
     },
     {
       nombre: 'guardarTarea', tipo: 'escritura', cambios: ['datos'],
@@ -259,7 +262,10 @@ function crearHerramientas({ llamarGoogle, tz, ahora = () => new Date(), almacen
       nombre: 'marcarTarea', tipo: 'escritura', cambios: ['datos', 'clase'],
       descripcion: 'Marca una tarea como completada o la vuelve a abrir.',
       parametros: { type: 'object', properties: { id: { type: 'string' }, hecha: { type: 'boolean' } }, required: ['id', 'hecha'] },
-      ejecutar: ({ id, hecha }) => llamarGoogle('marcarTarea', [id, hecha]),
+      async ejecutar({ id, hecha }) {
+        await existente((await datos()).tareas, id, 'ninguna tarea');
+        return llamarGoogle('marcarTarea', [id, hecha]);
+      },
     },
     {
       nombre: 'crearEvento', tipo: 'escritura', cambios: ['eventos'],
@@ -269,6 +275,7 @@ function crearHerramientas({ llamarGoogle, tz, ahora = () => new Date(), almacen
         calendario: { type: 'string', description: 'id que devuelve obtenerCalendarios' },
       }, required: ['titulo', 'inicio', 'fin'] },
       async ejecutar(args) {
+        if (args.fin <= args.inicio) throw new Error('La hora de fin debe ser posterior al inicio');
         // Con un id desconocido, Apps Script lo crearía sin avisar en el calendario principal.
         if (args.calendario) await existente(await llamarGoogle('obtenerCalendarios', []), args.calendario, 'ningún calendario');
         return eventoLimpio(await llamarGoogle('crearEvento', [args]));
@@ -287,8 +294,20 @@ function crearHerramientas({ llamarGoogle, tz, ahora = () => new Date(), almacen
         if (args.id) {
           const { resultado, actualizada, ...actual } = await existente(await llamarGoogle('obtenerRutas', []), args.id, 'ninguna ruta');
           base = actual;
+        } else {
+          if (!args.origen?.trim()) throw new Error('Falta el origen de la ruta');
+          if (!args.destino?.trim()) throw new Error('Falta el destino de la ruta');
         }
         return rutaLimpia(await llamarGoogle('guardarRuta', [{ ...base, ...args }]));
+      },
+    },
+    {
+      nombre: 'recalcularRuta', tipo: 'escritura', cambios: ['rutas'],
+      descripcion: 'Recalcula en Google Maps una ruta guardada para obtener horarios de transporte actualizados.',
+      parametros: SOLO_ID,
+      async ejecutar({ id }) {
+        await existente(await llamarGoogle('obtenerRutas', []), id, 'ninguna ruta');
+        return rutaLimpia(await llamarGoogle('recalcularRuta', [id]));
       },
     },
     {
@@ -313,7 +332,10 @@ function crearHerramientas({ llamarGoogle, tz, ahora = () => new Date(), almacen
       nombre: 'borrarProducto', tipo: 'destructiva', cambios: ['datos'],
       descripcion: 'Borra un producto de la lista de compras.',
       parametros: SOLO_ID,
-      ejecutar: ({ id }) => llamarGoogle('borrarProducto', [id]),
+      async ejecutar({ id }) {
+        await existente((await datos()).compras, id, 'ningún producto');
+        return llamarGoogle('borrarProducto', [id]);
+      },
       async describir({ id }) {
         return `Borrar de Compras: «${(await existente((await datos()).compras, id, 'ningún producto')).producto}»`;
       },
@@ -322,7 +344,10 @@ function crearHerramientas({ llamarGoogle, tz, ahora = () => new Date(), almacen
       nombre: 'borrarTarea', tipo: 'destructiva', cambios: ['datos'],
       descripcion: 'Borra una tarea, también de Google Tasks.',
       parametros: SOLO_ID,
-      ejecutar: ({ id }) => llamarGoogle('borrarTarea', [id]),
+      async ejecutar({ id }) {
+        await existente((await datos()).tareas, id, 'ninguna tarea');
+        return llamarGoogle('borrarTarea', [id]);
+      },
       async describir({ id }) {
         return `Borrar de Tareas: «${(await existente((await datos()).tareas, id, 'ninguna tarea')).titulo}»`;
       },
@@ -331,7 +356,12 @@ function crearHerramientas({ llamarGoogle, tz, ahora = () => new Date(), almacen
       nombre: 'borrarEvento', tipo: 'destructiva', cambios: ['eventos'],
       descripcion: 'Borra un evento del calendario. Los eventos repetidos no se pueden borrar desde aquí.',
       parametros: SOLO_ID,
-      ejecutar: ({ id }) => llamarGoogle('borrarEvento', [id]),
+      async ejecutar({ id }) {
+        const eventos = await llamarGoogle('obtenerEventos', [sumarDias(hoy(), -30), 400]);
+        const e = await existente(eventos, id, 'ningún evento');
+        if (e.recurrente) throw new Error('Los eventos repetidos se borran desde Google Calendar');
+        return llamarGoogle('borrarEvento', [id]);
+      },
       async describir({ id }) {
         const eventos = await llamarGoogle('obtenerEventos', [sumarDias(hoy(), -30), 400]);
         const e = await existente(eventos, id, 'ningún evento');
@@ -343,7 +373,10 @@ function crearHerramientas({ llamarGoogle, tz, ahora = () => new Date(), almacen
       nombre: 'borrarRuta', tipo: 'destructiva', cambios: ['rutas'],
       descripcion: 'Borra una ruta guardada.',
       parametros: SOLO_ID,
-      ejecutar: ({ id }) => llamarGoogle('borrarRuta', [id]),
+      async ejecutar({ id }) {
+        await existente(await llamarGoogle('obtenerRutas', []), id, 'ninguna ruta');
+        return llamarGoogle('borrarRuta', [id]);
+      },
       async describir({ id }) {
         return `Borrar de Rutas: «${(await existente(await llamarGoogle('obtenerRutas', []), id, 'ninguna ruta')).nombre}»`;
       },

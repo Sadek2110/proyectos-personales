@@ -54,6 +54,8 @@ Hoja de datos: https://docs.google.com/spreadsheets/d/1uU8_e7P2qwpQLlVBfSE4etxrU
 | `APPS_SCRIPT_TOKEN` | Igual que la propiedad `API_TOKEN` del script |
 | `GEMINI_API_KEY` | Clave de Google AI Studio. Sin ella el chat no responde y el resumen es una lista simple |
 | `GEMINI_MODEL`, `GEMINI_MODEL_RESERVA` | Opcionales. Por defecto `gemini-3.8-flash` y, si se queda sin cuota, `gemini-3.5-flash-lite` |
+| `BOT_API_TOKEN` | Token secreto (`Authorization: Bearer <BOT_API_TOKEN>`) para la API REST del bot (`/api/bot/v1`) |
+| `INGESTA_TOKEN`, `WATCHER_URL` | Token de ingesta y URL del Course Watcher para actualizar el temario de Clase |
 
 La sesión dura 180 días. Cerrar sesión: barra lateral en PC.
 
@@ -80,6 +82,37 @@ agente/planificador.js ─► reglas sin LLM + resumen y sugerencias con Gemini 
 **MCP:** `https://lifeos.dksaa.com/mcp`, con el token de Agente → Ajustes → Conexión MCP en la cabecera `Authorization: Bearer`.
 Es apto para clientes como Claude Code; los conectores de claude.ai suelen exigir OAuth, que no está implementado.
 Los borrados van marcados como destructivos, pero **la confirmación depende del cliente**, no de Life OS.
+
+## API REST del Bot (`/api/bot/v1`)
+
+Exponemos todas las funciones de Life OS por HTTP REST (`agente/bot.js`) para integraciones externas como el asistente de WhatsApp en n8n.
+Todas las rutas bajo `/api/bot/v1` exigen la cabecera `Authorization: Bearer <BOT_API_TOKEN>` (comparación en tiempo constante) y devuelven JSON `{ "ok": true, "data": ... }` o `{ "ok": false, "error": "..." }` con códigos HTTP semánticos (`200`, `400`, `401`, `404`, `405`, `424`, `500`).
+
+| Módulo | Método y ruta | Parámetros / Body | Descripción |
+|---|---|---|---|
+| **Resumen** | `GET /api/bot/v1/summary/today` | `?fecha=yyyy-MM-dd` (opc.) | Briefing matinal: texto resumen, eventos de hoy y próximos, tareas para hoy y vencidas, compras que faltan, entregas/pruebas próximas y novedades de clase |
+| **Global** | `GET /api/bot/v1/datos` | — | Devuelve `{ compras, tareas }` en una sola lectura |
+| **Compras** | `GET /api/bot/v1/compras` | `?stock=Falta\|En casa` (opc.) | Lista la despensa / lista de compras |
+| | `POST /api/bot/v1/compras` | `{ id?, producto, categoria?, tienda?, direccion?, stock? }` | Crea un producto o edita uno existente si se indica `id` |
+| | `PATCH /api/bot/v1/compras/:id/stock` *(o `POST /compras/stock`)* | `{ id?, stock: "Falta"\|"En casa" }` | Cambia el estado de stock de un producto |
+| | `DELETE /api/bot/v1/compras/:id` *(o `POST /compras/borrar`)* | `{ id? }` | Borra un producto de la lista |
+| **Tareas** | `GET /api/bot/v1/tareas` | `?pendientes=true\|false` (opc.) | Lista las tareas (sincronizadas con Google Tasks) |
+| | `POST /api/bot/v1/tareas` | `{ id?, titulo, prioridad?, fecha?, ubicacion? }` | Crea una tarea o edita una existente si se indica `id` |
+| | `PATCH /api/bot/v1/tareas/:id/marcar` *(o `POST /tareas/marcar`)* | `{ id?, hecha: true\|false }` | Marca una tarea como completada o pendiente |
+| | `DELETE /api/bot/v1/tareas/:id` *(o `POST /tareas/borrar`)* | `{ id? }` | Borra una tarea |
+| **Horario** | `GET /api/bot/v1/horario/eventos` | `?desde=yyyy-MM-dd&dias=7` (opc.) | Eventos de Google Calendar en el rango indicado (1..90 días) |
+| | `GET /api/bot/v1/horario/calendarios` | — | Calendarios disponibles para crear eventos |
+| | `POST /api/bot/v1/horario/eventos` | `{ titulo, inicio, fin, lugar?, calendario? }` | Crea un evento (`inicio` y `fin` en formato `yyyy-MM-ddTHH:mm`) |
+| | `DELETE /api/bot/v1/horario/eventos/:id` *(o `POST /horario/eventos/borrar`)* | `{ id? }` | Borra un evento no recurrente del calendario |
+| **Rutas** | `GET /api/bot/v1/rutas` | — | Rutas guardadas con sus opciones y pasos de transporte |
+| | `POST /api/bot/v1/rutas` | `{ id?, nombre?, origen, destino, modo?, salida? }` | Calcula en Google Maps y guarda una ruta (`TRANSIT`, `WALKING`, `DRIVING`) |
+| | `POST /api/bot/v1/rutas/:id/recalcular` *(o `POST /rutas/recalcular`)* | `{ id? }` | Recalcula horarios actualizados para una ruta guardada |
+| | `DELETE /api/bot/v1/rutas/:id` *(o `POST /rutas/borrar`)* | `{ id? }` | Borra una ruta guardada |
+| **Clase** | `GET /api/bot/v1/clase` | `?todo=true` (opc.) | Progreso por módulo, actividades pendientes y (con `todo=true`) temario completo con IDs |
+| | `GET /api/bot/v1/clase/novedades` | `?dias=7&modulo=poo` (opc.) | Novedades detectadas por Course Watcher |
+| | `GET /api/bot/v1/clase/calificaciones` | `?modulo=poo` (opc.) | Notas publicadas, media sobre 10 y entregas pendientes por módulo |
+| | `POST /api/bot/v1/clase/marcar` | `{ ids: [...], hecho: true\|false }` | Marca o desmarca materiales/entregas del curso como hechos |
+| | `POST /api/bot/v1/clase/refrescar` | — | Dispara un escaneo inmediato en Course Watcher y devuelve el temario |
 
 **Condiciones de la clave gratuita (leídas el 2026-11-04):** en el EEE, Suiza y Reino Unido se aplican también a la cuota gratuita las
 condiciones de datos de pago, pero las mismas condiciones exigen servicios de pago al poner clientes de la API a disposición de usuarios en esas regiones.

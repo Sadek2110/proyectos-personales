@@ -1,6 +1,7 @@
 // Une las piezas del agente y expone lo que usa server.js.
 'use strict';
 const { crearAlmacen } = require('./almacen.js');
+const { crearBotApi } = require('./bot.js');
 const { crearChat } = require('./chat.js');
 const { crearModelo } = require('./gemini.js');
 const { crearHerramientas } = require('./herramientas.js');
@@ -18,7 +19,7 @@ function validarPrefs(p) {
   return limpio;
 }
 
-function crearAgente({ llamarGoogle, modelo, directorio, urlApp, tz, igual, leerCuerpo, json }) {
+function crearAgente({ llamarGoogle, modelo, directorio, urlApp, tz, igual, leerCuerpo, json, botToken = '', refrescarWatcher }) {
   const almacen = crearAlmacen(directorio);
   const almacenTemario = crearAlmacenTemario(directorio);
   const { estado, guardar } = almacen;
@@ -27,6 +28,16 @@ function crearAgente({ llamarGoogle, modelo, directorio, urlApp, tz, igual, leer
   const push = crearPush({ almacen, asunto: urlApp });
   const planificador = crearPlanificador({ almacen, almacenTemario, directorio, llamarGoogle, modelo, push, tz });
   const origen = new URL(urlApp).origin;
+  const bot = crearBotApi({
+    herramientas,
+    llamarGoogle,
+    almacenTemario,
+    refrescarWatcher,
+    tz,
+    tokenValido: t => Boolean(botToken) && igual(t, botToken),
+    leerCuerpo,
+    json,
+  });
 
   const vistaEstado = () => ({ ...chat.estado(), prefs: estado.prefs, clavePublica: push.clavePublica });
 
@@ -56,6 +67,7 @@ function crearAgente({ llamarGoogle, modelo, directorio, urlApp, tz, igual, leer
     ingestarClase: lote => almacenTemario.ingestar(lote),
     revisarPlanificador: () => planificador.revisar(),
     mcp: crearMcp({ herramientas, origen, leerCuerpo, json, tokenValido: t => igual(t, estado.claves.mcp) }),
+    bot,
     iniciar: () => planificador.iniciar(),
   };
 }
